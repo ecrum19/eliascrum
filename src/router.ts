@@ -1,8 +1,20 @@
 import {
   createRouter,
   createWebHistory,
+  type RouteLocationNormalized,
   type RouterScrollBehavior,
 } from "vue-router";
+
+/**
+ * Each page is deployed as <route>/index.html, so GitHub Pages redirects /about to /about/.
+ * Drop that slash so addresses, and the pages that compare them, stay as written in the routes.
+ */
+export function withoutTrailingSlash(to: RouteLocationNormalized) {
+  if (to.path.length > 1 && to.path.endsWith("/")) {
+    return { path: to.path.replace(/\/+$/, ""), query: to.query, hash: to.hash, replace: true };
+  }
+  return true;
+}
 
 /** Restore once the page is tall enough again, or after a short wait; otherwise the browser clamps it. */
 function whenReachable(position: { left: number; top: number }) {
@@ -107,5 +119,7 @@ const router = createRouter({
     },
   ],
 });
+
+router.beforeEach(withoutTrailingSlash);
 
 export default router;

@@ -9,7 +9,9 @@ runs `validate` and then `build:site`. The `Validate and Deploy` workflow
 (`.github/workflows/site.yml`) runs `build:ci` once per push or pull request, then
 checks that the committed RDF and recent-work exports match the fresh ones. On
 `master`, a build job runs only after that validation passes, builds with `build:site`, and
-uploads the site; a separate deploy job then publishes it to GitHub Pages. Builds use committed release and slide snapshots, so they do not depend
+uploads the site; a separate deploy job then publishes it to GitHub Pages. Before the upload,
+`npm run build:route-pages` copies the app shell to `<route>/index.html` for every page, so GitHub
+Pages serves each one with status 200 instead of answering from `404.html`. Builds use committed release and slide snapshots, so they do not depend
 on GitHub, Scholar, or Yahoo API availability. The `Update Software Releases`
 workflow refreshes the release snapshot every Monday, commits it with its exports,
 and starts a deployment; the regular `npm run build` retains its own release refresh.

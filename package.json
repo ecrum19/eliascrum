@@ -32,7 +32,8 @@
     "test:visual": "playwright test",
     "test:visual:update": "playwright test --update-snapshots",
     "build:ci": "npm run validate && npm run build:site",
-    "build:site": "npm run recent-work:export && npm run rdf:export && npm run build:cv && vite build"
+    "build:site": "npm run recent-work:export && npm run rdf:export && npm run build:cv && vite build",
+    "build:route-pages": "node scripts/write-route-pages.mjs"
   },
   "dependencies": {
     "@comunica/query-sparql": "^5.5.1",
