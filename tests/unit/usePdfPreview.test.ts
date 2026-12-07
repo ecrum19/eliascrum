@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { flushPromises, mount } from "@vue/test-utils";
 import { defineComponent, h, nextTick } from "vue";
 import { usePdfPreview } from "../../src/composables/usePdfPreview";
@@ -31,10 +31,13 @@ function mountPreview(shellStyle = "") {
       return () => h("div", { ref: shell, style: shellStyle }, [h("canvas", { ref: canvas })]);
     },
   });
-  const wrapper = mount(Host);
+  // Attached, as on the site: browsers (and jsdom 31+) compute no styles for detached elements.
+  const wrapper = mount(Host, { attachTo: document.body });
   const render = () => pdf.renderCurrentPage(pdf.renderToken);
   return { wrapper, pdf, render, canvas: wrapper.get("canvas").element as HTMLCanvasElement };
 }
+
+afterEach(() => document.body.replaceChildren());
 
 beforeEach(() => {
   // Frame scheduling is not under test; renders are advanced explicitly.
