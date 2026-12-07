@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:08:56.506Z",
+  "generatedAt": "2026-12-07T10:31:41.933Z",
   "baseIri": "https://eliascrum.info/",
   "datasetUrl": "https://eliascrum.info/recent_work.json",
   "sparqlGraphUrl": "https://eliascrum.info/recent_work.ttl",
@@ -223,27 +223,6 @@
       "itemUrl": "https://eliascrum.info/talks/posters/swat4hcls-2026"
     },
     {
-      "id": "Software:fed-survey-results-explorer",
-      "type": "Software",
-      "title": "Federated Query Results Explorer",
-      "tags": [
-        "Companion Website",
-        "Experimental Results Exploration",
-        "Semantic Web",
-        "Federated Querying",
-        "Semantic Querying",
-        "Research Communication"
-      ],
-      "slug": "fed-survey-results-explorer",
-      "dateIso": "2026-01-01",
-      "summary": "Interactive results website for exploring longitudinal federation experiments over real-world biological SPARQL endpoints.",
-      "url": "https://eliascrum.info/software/fed-survey-results-explorer",
-      "sourceUrl": "https://ecrum19.github.io/fed-survey-results",
-      "itemUrl": "https://eliascrum.info/software/fed-survey-results-explorer",
-      "latestRelease": null,
-      "latestReleaseDateIso": null
-    },
-    {
       "id": "Software:genome-sharing-paper-webpage",
       "type": "Software",
       "title": "Genome Sharing Paper Webpage",
@@ -287,30 +266,30 @@
       "itemUrl": "https://eliascrum.info/publications/genome-sharing-review-2026/paper"
     },
     {
-      "id": "Software:ontology-companion-generator",
+      "id": "Software:ldp-permissions-notifications-specification",
       "type": "Software",
-      "title": "Ontology Companion Generator",
+      "title": "LDP Permissions Notifications Specification",
       "tags": [
-        "Ontology Documentation Tool",
-        "Ontology Documentation Generation",
-        "Semantic Web",
-        "Ontology Engineering",
-        "Documentation",
-        "Web Application"
+        "Technical Specification Draft",
+        "Standards Design",
+        "Linked Data",
+        "Permissions",
+        "Notifications",
+        "Semantic Web"
       ],
-      "slug": "ontology-companion-generator",
+      "slug": "ldp-permissions-notifications-specification",
       "dateIso": "2026-01-01",
-      "summary": "An npm-based generator that creates GitHub Pages companions for exploring, visualizing, and documenting ontologies with configurable output.",
-      "url": "https://eliascrum.info/software/ontology-companion-generator",
-      "sourceUrl": "https://github.com/ecrum19/ocg",
-      "itemUrl": "https://eliascrum.info/software/ontology-companion-generator",
+      "summary": "Permissions and notification semantics technical specification for Linked Data Platform resources.",
+      "url": "https://eliascrum.info/software/ldp-permissions-notifications-specification",
+      "sourceUrl": "https://github.com/ecrum19/ldp-permissions-notifications-specification",
+      "itemUrl": "https://eliascrum.info/software/ldp-permissions-notifications-specification",
       "latestRelease": {
-        "tagName": "v1.4.0",
-        "name": "v1.4.0",
-        "url": "https://github.com/ecrum19/ocg/releases/tag/v1.4.0",
-        "publishedAt": "2026-09-01T08:49:06.000Z"
+        "tagName": null,
+        "name": "Latest update (main)",
+        "url": "https://github.com/ecrum19/ldp-permissions-notifications-specification",
+        "publishedAt": "2026-02-11T10:17:57.000Z"
       },
-      "latestReleaseDateIso": "2026-09-01"
+      "latestReleaseDateIso": "2026-02-11"
     },
     {
       "id": "Software:qr-code-generator",
@@ -338,84 +317,78 @@
       "latestReleaseDateIso": "2026-08-04"
     },
     {
-      "id": "Software:vcf-core-vocabulary",
+      "id": "Software:fed-survey-results-explorer",
       "type": "Software",
-      "title": "VCF-Core Vocabulary",
+      "title": "Real-World SPARQL Federation Explorer",
       "tags": [
-        "Semantic Vocabulary and SHACL Shapes",
-        "VCF Semantic Modeling",
-        "VCF",
-        "Genomics",
+        "Companion Website",
+        "Experimental Results Exploration",
         "Semantic Web",
-        "Ontology Engineering",
-        "SHACL",
-        "Documentation"
+        "Federated Querying",
+        "Semantic Querying",
+        "Research Communication"
       ],
-      "slug": "vcf-core-vocabulary",
+      "slug": "fed-survey-results-explorer",
       "dateIso": "2026-01-01",
-      "summary": "Vocabulary and SHACL shapes for representing the logical VCF 4.5 model in RDF.",
-      "url": "https://eliascrum.info/software/vcf-core-vocabulary",
-      "sourceUrl": "https://github.com/ecrum19/vcf-core-vocabulary",
-      "itemUrl": "https://eliascrum.info/software/vcf-core-vocabulary",
-      "latestRelease": {
-        "tagName": "v2.0.0",
-        "name": "v2.0.0",
-        "url": "https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.0.0",
-        "publishedAt": "2026-09-07T14:40:56.000Z"
-      },
-      "latestReleaseDateIso": "2026-09-07"
+      "summary": "Interactive results website for exploring longitudinal federation experiments over real-world biological SPARQL endpoints.",
+      "url": "https://eliascrum.info/software/fed-survey-results-explorer",
+      "sourceUrl": "https://ecrum19.github.io/fed-survey-results",
+      "itemUrl": "https://eliascrum.info/software/fed-survey-results-explorer",
+      "latestRelease": null,
+      "latestReleaseDateIso": null
     },
     {
-      "id": "Software:vcf-rdfizer",
+      "id": "Software:solid-cockpit",
       "type": "Software",
-      "title": "VCF-RDFizer",
+      "title": "Solid Cockpit",
       "tags": [
-        "RDF Conversion Tool",
-        "RDF Data Conversion",
-        "Genomics",
+        "Web Application",
+        "Interface for Solid Pod Interaction",
+        "Solid",
         "Semantic Web",
-        "RDF",
-        "Data Conversion",
-        "Knowledge Graphs"
+        "Data Privacy",
+        "Web Application",
+        "Federated Querying"
       ],
-      "slug": "vcf-rdfizer",
+      "slug": "solid-cockpit",
       "dateIso": "2026-01-01",
-      "summary": "A CLI tool for converting genomic variant data from VCF into RDF, supporting semantically interoperable downstream workflows.",
-      "url": "https://eliascrum.info/software/vcf-rdfizer",
-      "sourceUrl": "https://github.com/ecrum19/VCF-RDFizer",
-      "itemUrl": "https://eliascrum.info/software/vcf-rdfizer",
+      "summary": "Web application for interacting with Solid Pod resources in an integrated, user-friendly interface.",
+      "url": "https://eliascrum.info/software/solid-cockpit",
+      "sourceUrl": "https://github.com/KNowledgeOnWebScale/solid-cockpit",
+      "itemUrl": "https://eliascrum.info/software/solid-cockpit",
       "latestRelease": {
-        "tagName": "v2.1.0",
-        "name": "v2.1.0",
-        "url": "https://github.com/ecrum19/VCF-RDFizer/releases/tag/v2.1.0",
-        "publishedAt": "2026-08-24T13:12:48.000Z"
+        "tagName": "v1.4.0",
+        "name": "v1.4.0",
+        "url": "https://github.com/KNowledgeOnWebScale/solid-cockpit/releases/tag/v1.4.0",
+        "publishedAt": "2026-08-25T12:43:18.000Z"
       },
-      "latestReleaseDateIso": "2026-08-24"
+      "latestReleaseDateIso": "2026-08-25"
     },
     {
-      "id": "Software:vord",
+      "id": "Software:sparql-view-materialization-containers",
       "type": "Software",
-      "title": "Vocabulary of Restrictive Datasets (VoRD)",
+      "title": "SPARQL View Materialization Containers Specification",
       "tags": [
-        "Semantic Vocabulary",
-        "Semantic Vocabulary Reference",
+        "Technical Specification Draft",
+        "Reproducible Query Execution",
+        "SPARQL",
         "Semantic Web",
-        "Ontology Engineering",
-        "Documentation"
+        "View Materialization",
+        "Data Engineering"
       ],
-      "slug": "vord",
+      "slug": "sparql-view-materialization-containers",
       "dateIso": "2026-01-01",
-      "summary": "Semantic vocabulary resource for documenting and exploring VoRD in a browsable, companion-style format.",
-      "url": "https://eliascrum.info/software/vord",
-      "sourceUrl": "https://github.com/ecrum19/vord",
-      "itemUrl": "https://eliascrum.info/software/vord",
+      "summary": "Container-based guidelines for reproducible SPARQL query view materialization for use in SPARQL query results provenance and caching.",
+      "url": "https://eliascrum.info/software/sparql-view-materialization-containers",
+      "sourceUrl": "https://github.com/ecrum19/sparql-view-materialization-containers",
+      "itemUrl": "https://eliascrum.info/software/sparql-view-materialization-containers",
       "latestRelease": {
-        "tagName": "v0.1",
-        "name": "v0.1",
-        "url": "https://github.com/ecrum19/vord/tree/v0.1",
-        "publishedAt": "2026-05-29T07:48:05.000Z"
+        "tagName": null,
+        "name": "Latest update (main)",
+        "url": "https://github.com/ecrum19/sparql-view-materialization-containers",
+        "publishedAt": "2026-02-03T09:02:44.000Z"
       },
-      "latestReleaseDateIso": "2026-05-29"
+      "latestReleaseDateIso": "2026-02-03"
     },
     {
       "id": "Talk:18m-vito-internal-jury",
@@ -984,80 +957,106 @@
       "itemUrl": "https://eliascrum.info/publications/gardnerella-characterization-2021/paper"
     },
     {
-      "id": "Software:ldp-permissions-notifications-specification",
+      "id": "Software:ontology-companion-generator",
       "type": "Software",
-      "title": "LDP Permissions Notifications Specification",
+      "title": "Ontology Companion Generator",
       "tags": [
-        "Technical Specification Draft",
-        "Standards Design",
-        "Linked Data",
-        "Permissions",
-        "Notifications",
-        "Semantic Web"
-      ],
-      "slug": "ldp-permissions-notifications-specification",
-      "summary": "Permissions and notification semantics technical specification for Linked Data Platform resources.",
-      "url": "https://eliascrum.info/software/ldp-permissions-notifications-specification",
-      "sourceUrl": "https://github.com/ecrum19/ldp-permissions-notifications-specification",
-      "itemUrl": "https://eliascrum.info/software/ldp-permissions-notifications-specification",
-      "latestRelease": {
-        "tagName": null,
-        "name": "Latest update (main)",
-        "url": "https://github.com/ecrum19/ldp-permissions-notifications-specification",
-        "publishedAt": "2026-02-11T10:17:57.000Z"
-      },
-      "latestReleaseDateIso": "2026-02-11"
-    },
-    {
-      "id": "Software:solid-cockpit",
-      "type": "Software",
-      "title": "Solid Cockpit",
-      "tags": [
-        "Web Application",
-        "Interface for Solid Pod Interaction",
-        "Solid",
+        "Ontology Documentation Tool",
+        "Ontology Documentation Generation",
         "Semantic Web",
-        "Data Privacy",
-        "Web Application",
-        "Federated Querying"
+        "Ontology Engineering",
+        "Documentation",
+        "Web Application"
       ],
-      "slug": "solid-cockpit",
-      "summary": "Web application for interacting with Solid Pod resources in an integrated, user-friendly interface.",
-      "url": "https://eliascrum.info/software/solid-cockpit",
-      "sourceUrl": "https://github.com/KNowledgeOnWebScale/solid-cockpit",
-      "itemUrl": "https://eliascrum.info/software/solid-cockpit",
+      "slug": "ontology-companion-generator",
+      "summary": "An npm-based generator that creates GitHub Pages companions for exploring, visualizing, and documenting ontologies with configurable output.",
+      "url": "https://eliascrum.info/software/ontology-companion-generator",
+      "sourceUrl": "https://github.com/ecrum19/ocg",
+      "itemUrl": "https://eliascrum.info/software/ontology-companion-generator",
       "latestRelease": {
         "tagName": "v1.4.0",
         "name": "v1.4.0",
-        "url": "https://github.com/KNowledgeOnWebScale/solid-cockpit/releases/tag/v1.4.0",
-        "publishedAt": "2026-08-25T12:43:18.000Z"
+        "url": "https://github.com/ecrum19/ocg/releases/tag/v1.4.0",
+        "publishedAt": "2026-09-01T08:49:06.000Z"
       },
-      "latestReleaseDateIso": "2026-08-25"
+      "latestReleaseDateIso": "2026-09-01"
     },
     {
-      "id": "Software:sparql-view-materialization-containers",
+      "id": "Software:vcf-core-vocabulary",
       "type": "Software",
-      "title": "SPARQL View Materialization Containers Specification",
+      "title": "VCF-Core Vocabulary",
       "tags": [
-        "Technical Specification Draft",
-        "Reproducible Query Execution",
-        "SPARQL",
+        "Semantic Vocabulary and SHACL Shapes",
+        "VCF Semantic Modeling",
+        "VCF",
+        "Genomics",
         "Semantic Web",
-        "View Materialization",
-        "Data Engineering"
+        "Ontology Engineering",
+        "SHACL",
+        "Documentation"
       ],
-      "slug": "sparql-view-materialization-containers",
-      "summary": "Container-based guidelines for reproducible SPARQL query view materialization for use in SPARQL query results provenance and caching.",
-      "url": "https://eliascrum.info/software/sparql-view-materialization-containers",
-      "sourceUrl": "https://github.com/ecrum19/sparql-view-materialization-containers",
-      "itemUrl": "https://eliascrum.info/software/sparql-view-materialization-containers",
+      "slug": "vcf-core-vocabulary",
+      "summary": "Vocabulary and SHACL shapes for representing the logical VCF 4.5 model in RDF.",
+      "url": "https://eliascrum.info/software/vcf-core-vocabulary",
+      "sourceUrl": "https://github.com/ecrum19/vcf-core-vocabulary",
+      "itemUrl": "https://eliascrum.info/software/vcf-core-vocabulary",
       "latestRelease": {
-        "tagName": null,
-        "name": "Latest update (main)",
-        "url": "https://github.com/ecrum19/sparql-view-materialization-containers",
-        "publishedAt": "2026-02-03T09:02:44.000Z"
+        "tagName": "v2.0.0",
+        "name": "v2.0.0",
+        "url": "https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.0.0",
+        "publishedAt": "2026-09-07T14:40:56.000Z"
       },
-      "latestReleaseDateIso": "2026-02-03"
+      "latestReleaseDateIso": "2026-09-07"
+    },
+    {
+      "id": "Software:vcf-rdfizer",
+      "type": "Software",
+      "title": "VCF-RDFizer",
+      "tags": [
+        "RDF Conversion Tool",
+        "RDF Data Conversion",
+        "Genomics",
+        "Semantic Web",
+        "RDF",
+        "Data Conversion",
+        "Knowledge Graphs"
+      ],
+      "slug": "vcf-rdfizer",
+      "summary": "A CLI tool for converting genomic variant data from VCF into RDF, supporting semantically interoperable downstream workflows.",
+      "url": "https://eliascrum.info/software/vcf-rdfizer",
+      "sourceUrl": "https://github.com/ecrum19/VCF-RDFizer",
+      "itemUrl": "https://eliascrum.info/software/vcf-rdfizer",
+      "latestRelease": {
+        "tagName": "v2.1.0",
+        "name": "v2.1.0",
+        "url": "https://github.com/ecrum19/VCF-RDFizer/releases/tag/v2.1.0",
+        "publishedAt": "2026-08-24T13:12:48.000Z"
+      },
+      "latestReleaseDateIso": "2026-08-24"
+    },
+    {
+      "id": "Software:vord",
+      "type": "Software",
+      "title": "Vocabulary of Restrictive Datasets (VoRD)",
+      "tags": [
+        "Semantic Vocabulary",
+        "Semantic Vocabulary Reference",
+        "Semantic Web",
+        "Ontology Engineering",
+        "Documentation"
+      ],
+      "slug": "vord",
+      "summary": "Semantic vocabulary resource for documenting and exploring VoRD in a browsable, companion-style format.",
+      "url": "https://eliascrum.info/software/vord",
+      "sourceUrl": "https://github.com/ecrum19/vord",
+      "itemUrl": "https://eliascrum.info/software/vord",
+      "latestRelease": {
+        "tagName": "v0.1",
+        "name": "v0.1",
+        "url": "https://github.com/ecrum19/vord/tree/v0.1",
+        "publishedAt": "2026-05-29T07:48:05.000Z"
+      },
+      "latestReleaseDateIso": "2026-05-29"
     }
   ]
 }

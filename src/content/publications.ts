@@ -71,7 +71,7 @@ export const publicationEntries: PublicationRecord[] = [
     },
     related: ["talk:iswc-2026-federation"],
     highlight: {
-      label: "Federated Query Results Explorer",
+      label: "Real-World SPARQL Federation Explorer",
       description:
         "A key part of this paper's contribution: an interactive companion website for exploring the study's outcome summaries, query-level views, endpoint breakdowns, and complexity analyses.",
       href: "https://ecrum19.github.io/fed-survey-results/",

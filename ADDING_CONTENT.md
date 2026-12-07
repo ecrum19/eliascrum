@@ -161,7 +161,7 @@ emphasized callout directly under the item's header, and on the publication list
 
 ```ts
 highlight: {
-  label: "Federated Query Results Explorer",
+  label: "Real-World SPARQL Federation Explorer",
   description: "A key part of this paper's contribution: an interactive companion website …",
   href: "https://ecrum19.github.io/fed-survey-results/",
   related: "software:fed-survey-results-explorer",

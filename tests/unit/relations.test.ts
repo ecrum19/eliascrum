@@ -51,7 +51,7 @@ describe("entry relationships", () => {
   it("resolves a highlight's resource and site entry", () => {
     const highlight = publicationCatalog.byId("real-world-federation-iswc-2026")!.highlight;
     expect(resolveHighlight(highlight)).toMatchObject({
-      label: "Federated Query Results Explorer",
+      label: "Real-World SPARQL Federation Explorer",
       href: "https://ecrum19.github.io/fed-survey-results/",
       related: { to: "/software/fed-survey-results-explorer" },
     });

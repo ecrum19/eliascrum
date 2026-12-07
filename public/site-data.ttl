@@ -761,7 +761,7 @@
 <https://eliascrum.info/id/cv-section/volunteer-experience> rdf:type ec:CvSection .
 <https://eliascrum.info/id/cv-section/volunteer-experience> schema:name "Volunteer Experience" .
 <https://eliascrum.info/id/dataset/website> dcterms:description "RDF/Turtle projection of the TypeScript data modules under src/data." .
-<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-07T10:09:42.317Z"^^xsd:dateTime .
+<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-07T10:31:42.204Z"^^xsd:dateTime .
 <https://eliascrum.info/id/dataset/website> ec:hasCvProfile <https://eliascrum.info/id/cv-profile/elias-crum> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/google-scholar> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/orcid> .
@@ -822,7 +822,7 @@
 <https://eliascrum.info/id/highlight/publication/real-world-federation-iswc-2026> ec:highlightsEntry <https://eliascrum.info/id/software/fed-survey-results-explorer> .
 <https://eliascrum.info/id/highlight/publication/real-world-federation-iswc-2026> rdf:type ec:Highlight .
 <https://eliascrum.info/id/highlight/publication/real-world-federation-iswc-2026> schema:description "A key part of this paper's contribution: an interactive companion website for exploring the study's outcome summaries, query-level views, endpoint breakdowns, and complexity analyses." .
-<https://eliascrum.info/id/highlight/publication/real-world-federation-iswc-2026> schema:name "Federated Query Results Explorer" .
+<https://eliascrum.info/id/highlight/publication/real-world-federation-iswc-2026> schema:name "Real-World SPARQL Federation Explorer" .
 <https://eliascrum.info/id/highlight/publication/real-world-federation-iswc-2026> schema:url <https://ecrum19.github.io/fed-survey-results/> .
 <https://eliascrum.info/id/homepage-update/publication%3Adisjointness-llm-ISWC-2024> dcterms:identifier "publication:disjointness-llm-ISWC-2024" .
 <https://eliascrum.info/id/homepage-update/publication%3Adisjointness-llm-ISWC-2024> dcterms:isPartOf <https://eliascrum.info/id/dataset/website> .
@@ -2386,7 +2386,7 @@
 <https://eliascrum.info/id/software/fed-survey-results-explorer> ec:webUrl <https://ecrum19.github.io/fed-survey-results> .
 <https://eliascrum.info/id/software/fed-survey-results-explorer> ec:year "2026" .
 <https://eliascrum.info/id/software/fed-survey-results-explorer> rdf:type ec:Software .
-<https://eliascrum.info/id/software/fed-survey-results-explorer> schema:name "Federated Query Results Explorer" .
+<https://eliascrum.info/id/software/fed-survey-results-explorer> schema:name "Real-World SPARQL Federation Explorer" .
 <https://eliascrum.info/id/software/fed-survey-results-explorer> schema:url <https://ecrum19.github.io/fed-survey-results> .
 <https://eliascrum.info/id/software/genome-sharing-paper-webpage> dcterms:identifier "genome-sharing-paper-webpage" .
 <https://eliascrum.info/id/software/genome-sharing-paper-webpage> dcterms:isPartOf <https://eliascrum.info/id/software-section/platforms-applications> .
@@ -2418,7 +2418,7 @@
 <https://eliascrum.info/id/software/ldp-permissions-notifications-specification> ec:repositoryUrl <https://github.com/ecrum19/ldp-permissions-notifications-specification> .
 <https://eliascrum.info/id/software/ldp-permissions-notifications-specification> ec:softwareType "Technical Specification Draft" .
 <https://eliascrum.info/id/software/ldp-permissions-notifications-specification> ec:summary "Permissions and notification semantics technical specification for Linked Data Platform resources." .
-<https://eliascrum.info/id/software/ldp-permissions-notifications-specification> ec:year "Ongoing" .
+<https://eliascrum.info/id/software/ldp-permissions-notifications-specification> ec:year "2026" .
 <https://eliascrum.info/id/software/ldp-permissions-notifications-specification> rdf:type ec:Software .
 <https://eliascrum.info/id/software/ldp-permissions-notifications-specification> schema:codeRepository <https://github.com/ecrum19/ldp-permissions-notifications-specification> .
 <https://eliascrum.info/id/software/ldp-permissions-notifications-specification> schema:name "LDP Permissions Notifications Specification" .
@@ -2437,7 +2437,7 @@
 <https://eliascrum.info/id/software/ontology-companion-generator> ec:softwareType "Ontology Documentation Tool" .
 <https://eliascrum.info/id/software/ontology-companion-generator> ec:summary "An npm-based generator that creates GitHub Pages companions for exploring, visualizing, and documenting ontologies with configurable output." .
 <https://eliascrum.info/id/software/ontology-companion-generator> ec:webUrl <https://www.npmjs.com/package/ontology-companion-generator> .
-<https://eliascrum.info/id/software/ontology-companion-generator> ec:year "2026" .
+<https://eliascrum.info/id/software/ontology-companion-generator> ec:year "Ongoing" .
 <https://eliascrum.info/id/software/ontology-companion-generator> rdf:type ec:Software .
 <https://eliascrum.info/id/software/ontology-companion-generator> schema:codeRepository <https://github.com/ecrum19/ocg> .
 <https://eliascrum.info/id/software/ontology-companion-generator> schema:name "Ontology Companion Generator" .
@@ -2474,7 +2474,7 @@
 <https://eliascrum.info/id/software/solid-cockpit> ec:repositoryUrl <https://github.com/KNowledgeOnWebScale/solid-cockpit> .
 <https://eliascrum.info/id/software/solid-cockpit> ec:softwareType "Web Application" .
 <https://eliascrum.info/id/software/solid-cockpit> ec:summary "Web application for interacting with Solid Pod resources in an integrated, user-friendly interface." .
-<https://eliascrum.info/id/software/solid-cockpit> ec:year "Ongoing" .
+<https://eliascrum.info/id/software/solid-cockpit> ec:year "2026" .
 <https://eliascrum.info/id/software/solid-cockpit> rdf:type ec:Software .
 <https://eliascrum.info/id/software/solid-cockpit> schema:codeRepository <https://github.com/KNowledgeOnWebScale/solid-cockpit> .
 <https://eliascrum.info/id/software/solid-cockpit> schema:name "Solid Cockpit" .
@@ -2491,7 +2491,7 @@
 <https://eliascrum.info/id/software/sparql-view-materialization-containers> ec:repositoryUrl <https://github.com/ecrum19/sparql-view-materialization-containers> .
 <https://eliascrum.info/id/software/sparql-view-materialization-containers> ec:softwareType "Technical Specification Draft" .
 <https://eliascrum.info/id/software/sparql-view-materialization-containers> ec:summary "Container-based guidelines for reproducible SPARQL query view materialization for use in SPARQL query results provenance and caching." .
-<https://eliascrum.info/id/software/sparql-view-materialization-containers> ec:year "Ongoing" .
+<https://eliascrum.info/id/software/sparql-view-materialization-containers> ec:year "2026" .
 <https://eliascrum.info/id/software/sparql-view-materialization-containers> rdf:type ec:Software .
 <https://eliascrum.info/id/software/sparql-view-materialization-containers> schema:codeRepository <https://github.com/ecrum19/sparql-view-materialization-containers> .
 <https://eliascrum.info/id/software/sparql-view-materialization-containers> schema:name "SPARQL View Materialization Containers Specification" .
@@ -2520,7 +2520,7 @@
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:softwareType "Semantic Vocabulary and SHACL Shapes" .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:summary "Vocabulary and SHACL shapes for representing the logical VCF 4.5 model in RDF." .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:webUrl <https://ecrum19.github.io/vcf-core-vocabulary/> .
-<https://eliascrum.info/id/software/vcf-core-vocabulary> ec:year "2026" .
+<https://eliascrum.info/id/software/vcf-core-vocabulary> ec:year "Ongoing" .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> rdf:type ec:Software .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> schema:codeRepository <https://github.com/ecrum19/vcf-core-vocabulary> .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> schema:name "VCF-Core Vocabulary" .
@@ -2543,7 +2543,7 @@
 <https://eliascrum.info/id/software/vcf-rdfizer> ec:repositoryUrl <https://github.com/ecrum19/VCF-RDFizer> .
 <https://eliascrum.info/id/software/vcf-rdfizer> ec:softwareType "RDF Conversion Tool" .
 <https://eliascrum.info/id/software/vcf-rdfizer> ec:summary "A CLI tool for converting genomic variant data from VCF into RDF, supporting semantically interoperable downstream workflows." .
-<https://eliascrum.info/id/software/vcf-rdfizer> ec:year "2026" .
+<https://eliascrum.info/id/software/vcf-rdfizer> ec:year "Ongoing" .
 <https://eliascrum.info/id/software/vcf-rdfizer> rdf:type ec:Software .
 <https://eliascrum.info/id/software/vcf-rdfizer> schema:codeRepository <https://github.com/ecrum19/VCF-RDFizer> .
 <https://eliascrum.info/id/software/vcf-rdfizer> schema:name "VCF-RDFizer" .
@@ -2559,7 +2559,7 @@
 <https://eliascrum.info/id/software/vord> ec:repositoryUrl <https://github.com/ecrum19/vord> .
 <https://eliascrum.info/id/software/vord> ec:softwareType "Semantic Vocabulary" .
 <https://eliascrum.info/id/software/vord> ec:summary "Semantic vocabulary resource for documenting and exploring VoRD in a browsable, companion-style format." .
-<https://eliascrum.info/id/software/vord> ec:year "2026" .
+<https://eliascrum.info/id/software/vord> ec:year "Ongoing" .
 <https://eliascrum.info/id/software/vord> rdf:type ec:Software .
 <https://eliascrum.info/id/software/vord> schema:codeRepository <https://github.com/ecrum19/vord> .
 <https://eliascrum.info/id/software/vord> schema:name "Vocabulary of Restrictive Datasets (VoRD)" .
