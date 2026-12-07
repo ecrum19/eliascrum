@@ -1,10 +1,28 @@
 {
-  "generatedAt": "2026-11-10T09:09:02.286Z",
+  "generatedAt": "2026-12-07T10:08:56.506Z",
   "baseIri": "https://eliascrum.info/",
   "datasetUrl": "https://eliascrum.info/recent_work.json",
   "sparqlGraphUrl": "https://eliascrum.info/recent_work.ttl",
-  "totalItems": 47,
+  "totalItems": 48,
   "recentWork": [
+    {
+      "id": "Publication:vcf-core-swat4hcls-2027",
+      "type": "Publication",
+      "title": "VCF Core Vocabulary: A Semantic Foundation for RDF Representations of VCF",
+      "tags": [
+        "Conference Paper",
+        "SWAT4HCLS",
+        "Semantic Web",
+        "Genomics",
+        "Knowledge Representation",
+        "Bioinformatics"
+      ],
+      "slug": "vcf-core-swat4hcls-2027",
+      "dateIso": "2027-01-01",
+      "summary": "Presents VCF Core, a vocabulary with version-specific representations of VCF 4.1–4.5 that makes the context needed to interpret variant observations explicit, and shows through a reproducible assessment that it preserves all 210 specification-derived test cases and lets standard SPARQL join allele-level evidence to external annotations.",
+      "url": "https://eliascrum.info/publications/vcf-core-swat4hcls-2027/paper",
+      "itemUrl": "https://eliascrum.info/publications/vcf-core-swat4hcls-2027/paper"
+    },
     {
       "id": "Talk:iswc-2026-federation",
       "type": "Talk",

@@ -152,6 +152,7 @@ export const softwareEntries: SoftwareRecord[] = [
                "publication:vcf-to-rdf-rml-swat4hcls-2026",
                "poster:swat4hcls-2025",
                "poster:swat4hcls-2026",
+               "publication:vcf-core-swat4hcls-2027",
              ],
     extraDetails: [
       { label: "Namespace", value: "https://w3id.org/vcf-core/vocab#", href: "https://w3id.org/vcf-core/vocab#" },
