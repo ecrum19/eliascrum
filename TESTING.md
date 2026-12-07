@@ -8,8 +8,8 @@ documented SPARQL examples, and the existing PDF CV verification suite.
 runs `validate` and then `build:site`. The `Validate and Deploy` workflow
 (`.github/workflows/site.yml`) runs `build:ci` once per push or pull request, then
 checks that the committed RDF and recent-work exports match the fresh ones. On
-`master`, a deploy job runs only after that validation passes and builds with
-`build:site`. Builds use committed release and slide snapshots, so they do not depend
+`master`, a build job runs only after that validation passes, builds with `build:site`, and
+uploads the site; a separate deploy job then publishes it to GitHub Pages. Builds use committed release and slide snapshots, so they do not depend
 on GitHub, Scholar, or Yahoo API availability. The `Update Software Releases`
 workflow refreshes the release snapshot every Monday, commits it with its exports,
 and starts a deployment; the regular `npm run build` retains its own release refresh.
