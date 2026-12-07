@@ -45,20 +45,17 @@ jobs:
           name: coverage
           path: coverage/
 
-  deploy:
+  # Build and deploy are separate jobs, as in GitHub's Pages starter workflow. When deploy-pages ran
+  # in the same job, it listed the run's artifacts within a second of the upload and did not yet see
+  # "github-pages" (failed deploys after #36 and #37); the job boundary gives the listing time to catch
+  # up, and a failed deploy can be re-run on its own without rebuilding or re-uploading.
+  build:
     needs: validate
     if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
-      pages: write
-      id-token: write
-    concurrency:
-      group: github-pages
-      cancel-in-progress: true
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      pages: read
 
     steps:
       - name: Checkout
@@ -96,10 +93,22 @@ jobs:
           # Keep the .nojekyll marker; v4+ leaves dotfiles out by default.
           include-hidden-files: true
 
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: true
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      # deploy-pages caps its timeout at its 10-minute default, so a longer value has no effect.
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v5
-        with:
-          # Pages occasionally stalls while syncing files; the 10-minute default cancelled
-          # the deploy after the #32 merge although the build itself was fine.
-          timeout: 1800000
