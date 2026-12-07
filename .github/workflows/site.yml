@@ -27,6 +27,11 @@ jobs:
       - name: Validate and build from committed content snapshots
         run: npm run build:ci
 
+      # The build job writes these pages too; writing them here catches, on pull requests, a route
+      # that would replace a file from public/.
+      - name: Write a page for every route
+        run: npm run build:route-pages
+
       # The inventory is rebuilt from the committed talk archives and records; a diff means a commit
       # changed talk PDFs or their records without running `npm run build:slides`.
       - name: Check the talk asset inventory is current
@@ -81,8 +86,11 @@ jobs:
           VITE_GA_MEASUREMENT_ID: ${{ vars.VITE_GA_MEASUREMENT_ID }}
         run: npm run build:site -- --base "${BASE_PATH}/"
 
-      - name: Add SPA fallback and nojekyll marker
+      # Each route gets its own index.html so GitHub Pages serves it with status 200; 404.html
+      # now only answers addresses that are not pages.
+      - name: Add route pages, SPA fallback and nojekyll marker
         run: |
+          npm run build:route-pages
           cp dist/index.html dist/404.html
           touch dist/.nojekyll
 

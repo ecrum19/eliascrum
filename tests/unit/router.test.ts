@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
 import type { RouteLocationNormalized } from "vue-router";
-import { scrollBehavior } from "../../src/router";
+import { scrollBehavior, withoutTrailingSlash } from "../../src/router";
 
 const at = (path: string, extra: Partial<RouteLocationNormalized> = {}) =>
   ({ path, hash: "", query: {}, ...extra }) as RouteLocationNormalized;
@@ -41,5 +41,21 @@ describe("router scroll behavior", () => {
     expect(
       scrollBehavior(at("/publications", { query: { tag: "topic", value: "RDF" } }), at("/publications"), null),
     ).toBe(false);
+  });
+});
+
+describe("trailing slashes", () => {
+  it("drops the slash GitHub Pages adds when it serves <route>/index.html", () => {
+    expect(withoutTrailingSlash(at("/about/", { query: { tag: "x" }, hash: "#cv" }))).toEqual({
+      path: "/about",
+      query: { tag: "x" },
+      hash: "#cv",
+      replace: true,
+    });
+    expect(withoutTrailingSlash(at("/software/solid-cockpit/"))).toMatchObject({ path: "/software/solid-cockpit" });
+  });
+  it("leaves the home page and addresses without a trailing slash alone", () => {
+    expect(withoutTrailingSlash(at("/"))).toBe(true);
+    expect(withoutTrailingSlash(at("/publications/example/paper"))).toBe(true);
   });
 });
