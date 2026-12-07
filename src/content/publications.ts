@@ -14,6 +14,47 @@ export const PUBLICATION_TYPE_OPTIONS = [
 export const publicationEntries: PublicationRecord[] = [
   {
     kind: "publication",
+    id: "vcf-core-swat4hcls-2027",
+    slug: "vcf-core-swat4hcls-2027",
+    title: "VCF Core Vocabulary: A Semantic Foundation for RDF Representations of VCF",
+    summary: "Presents VCF Core, a vocabulary with version-specific representations of VCF 4.1–4.5 that makes the context needed to interpret variant observations explicit, and shows through a reproducible assessment that it preserves all 210 specification-derived test cases and lets standard SPARQL join allele-level evidence to external annotations.",
+    // The day is set once the presentation slot (2 or 3 February 2027) is confirmed.
+    date: 2027,
+    topics: ["Semantic Web", "Genomics", "Knowledge Representation", "Bioinformatics"],
+    type: "Conference Paper",
+    typeLabel: "Long Paper (Conference Paper)",
+    authors: "E. Crum, B. Buelens, G. Ertaylan, R. Taelman",
+    venue: "SWAT4HCLS 2027",
+    venueTags: ["SWAT4HCLS"],
+    links: { paper: "/publications/papers/swat4hcls-2027-vcf-core-paper.pdf" },
+    extraDetails: [
+      { label: "Conference", value: "SWAT4HCLS 2027 (1–4 February 2027)" },
+      { label: "Location", value: "Basel, Switzerland" },
+      { label: "Status", value: "Accepted" },
+      {
+        label: "Keywords",
+        value: "Variant Call Format, RDF, Genomic Data, Vocabulary, Data Integration, SHACL",
+      },
+      {
+        label: "Results Repository",
+        value: "ecrum19/SWAT4HCLS_2027",
+        href: "https://github.com/ecrum19/SWAT4HCLS_2027",
+      },
+      { label: "DOI", value: "Not yet available" },
+      { label: "Web Version", value: "Not yet available" },
+    ],
+    abstract: "Connecting genomic observations to biomedical knowledge depends on preserving the context that makes each observation interpretable. In the Variant Call Format (VCF), overlooking version rules, field declarations, or sample-specific allele relationships can silently associate evidence with the wrong variant. Existing semantic models leave parts of this context to application-specific conventions, limiting what users can retrieve and integrate without losing context. We developed VCF Core, a vocabulary that makes this context explicit and provides version-specific representations for VCF 4.1–4.5, allowing data to be interpreted according to the specification version the file declares. This paper evaluates VCF Core's specification coverage, robustness, and practical utility. Our reproducible workflow combines competency questions, specification-derived tests, negative controls, cross-implementation comparisons, and semantic round-tripping, with explicit expected answers and transparent reporting of passing, failing, and untested requirements. VCF Core offers two sample profiles: expanded, which gives each VCF sample value a dedicated resource, and condensed, which stores sample values in compact vectors. The specification-derived assessment demonstrates preservation in all 210 test cases in both profiles, and direct structural retrieval in all 210 expanded and 165 condensed cases, exercising 53 of 94 registered VCF specification requirements. A synthetic integration experiment further demonstrates that standard SPARQL queries can correctly join local-allele evidence to external annotations while retaining source provenance, without application-specific decoding. By making VCF interpretation context explicit through native graph relationships, VCF Core turns operations otherwise dependent on format-specific code into reusable semantic structures, providing a foundation for conversion and querying while enabling the incorporation of source observations with broader biomedical knowledge.",
+    bibtex: `@inproceedings{crum2027vcfcore,
+  title={VCF Core Vocabulary: A Semantic Foundation for RDF Representations of VCF},
+  author={Crum, Elias and Buelens, Bart and Ertaylan, G{\\"o}khan and Taelman, Ruben},
+  booktitle={SWAT4HCLS 2027},
+  address={Basel, Switzerland},
+  month={feb},
+  year={2027},
+}`,
+  },
+  {
+    kind: "publication",
     id: "real-world-federation-iswc-2026",
     slug: "real-world-federation-iswc-2026",
     title: "Does SPARQL federation work in the real world? A case study over large biological SPARQL endpoints",
@@ -30,7 +71,7 @@ export const publicationEntries: PublicationRecord[] = [
     },
     related: ["talk:iswc-2026-federation"],
     highlight: {
-      label: "Federated Query Results Explorer",
+      label: "Real-World SPARQL Federation Explorer",
       description:
         "A key part of this paper's contribution: an interactive companion website for exploring the study's outcome summaries, query-level views, endpoint breakdowns, and complexity analyses.",
       href: "https://ecrum19.github.io/fed-survey-results/",
@@ -148,6 +189,13 @@ export const publicationEntries: PublicationRecord[] = [
     venue: "Computers in Biology and Medicine",
     venueTags: [],
     links: { publisher: "https://www.sciencedirect.com/science/article/pii/S0010482525016890" },
+    highlight: {
+      label: "National Genomic Initiatives Map",
+      description:
+        "An interactive companion map for browsing the national genome initiatives analyzed in this review, with each country's project status, notable initiatives, and sources.",
+      href: "https://ecrum19.github.io/GenomeSharingPaper_Webpage/",
+      related: "software:genome-sharing-paper-webpage",
+    },
     extraDetails: [
       { label: "Journal", value: "Computers in Biology and Medicine" },
       {

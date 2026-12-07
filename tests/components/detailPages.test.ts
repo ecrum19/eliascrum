@@ -52,7 +52,7 @@ describe("item pages", () => {
       "detail-summary",
     ]);
     const highlight = wrapper.get("#detail-highlight");
-    expect(highlight.text()).toContain("Federated Query Results Explorer");
+    expect(highlight.text()).toContain("Real-World SPARQL Federation Explorer");
     expect(highlight.get('a[href="https://ecrum19.github.io/fed-survey-results/"]').attributes("target")).toBe(
       "_blank",
     );

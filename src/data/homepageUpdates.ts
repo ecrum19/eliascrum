@@ -44,11 +44,12 @@ function toDateLabel(dateIso: string): string {
   return DATE_FORMATTER.format(parsed);
 }
 
+/** Days compare as ISO strings; a year-only date sorts before the days within it, as in the listings. */
 function toComparableDate(dateIso: string): string {
-  if (!isIsoDateLike(dateIso)) {
-    return "0000-00-00";
+  if (isIsoDateLike(dateIso)) {
+    return dateIso;
   }
-  return dateIso;
+  return /^\d{4}$/.test(dateIso) ? `${dateIso}-00-00` : "0000-00-00";
 }
 
 function resolveUpdateLink(url: string): string {
