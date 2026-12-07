@@ -189,6 +189,13 @@ export const publicationEntries: PublicationRecord[] = [
     venue: "Computers in Biology and Medicine",
     venueTags: [],
     links: { publisher: "https://www.sciencedirect.com/science/article/pii/S0010482525016890" },
+    highlight: {
+      label: "National Genomic Initiatives Map",
+      description:
+        "An interactive companion map for browsing the national genome initiatives analyzed in this review, with each country's project status, notable initiatives, and sources.",
+      href: "https://ecrum19.github.io/GenomeSharingPaper_Webpage/",
+      related: "software:genome-sharing-paper-webpage",
+    },
     extraDetails: [
       { label: "Journal", value: "Computers in Biology and Medicine" },
       {

@@ -42,14 +42,17 @@ export const softwareEntries: SoftwareRecord[] = [
     type: "Web Application",
     purpose: "Interface for Solid Pod Interaction",
     description: "Solid Cockpit is a browser-based interface for managing Solid Pod data, editing permissions, handling notifications, and executing SPARQL queries. It also supports materializing query results for reuse.",
-    links: { repository: "https://github.com/KNowledgeOnWebScale/solid-cockpit" },
+    links: {
+      repository: "https://github.com/KNowledgeOnWebScale/solid-cockpit",
+      website: "https://knowledgeonwebscale.github.io/solid-cockpit/",
+    },
     related: ["publication:solid-cockpit-eswc-2026-demo", "talk:sosy2026", "poster:eswc-2026-print"],
   },
   {
     kind: "software",
     id: "genome-sharing-paper-webpage",
     slug: "genome-sharing-paper-webpage",
-    title: "Genome Sharing Paper Webpage",
+    title: "National Genomic Initiatives Map",
     summary: "Supporting website for the genomic sequence data sharing scoping review paper, intended to make national genome initiative data easier to browse, revisit, and update in the future.",
     date: 2026,
     topics: ["Clinical Genomics", "Research Communication", "Website", "Companion Resource"],
@@ -57,7 +60,10 @@ export const softwareEntries: SoftwareRecord[] = [
     type: "Companion Website",
     purpose: "Public Data Resource",
     description: "This repository contains the companion website that displays national genomic initiative data. It is meant to make the review outputs easier to revisit and communicate beyond the PDF publication itself.",
-    links: { repository: "https://github.com/ecrum19/GenomeSharingPaper_Webpage" },
+    links: {
+      repository: "https://github.com/ecrum19/GenomeSharingPaper_Webpage",
+      website: "https://ecrum19.github.io/GenomeSharingPaper_Webpage/",
+    },
     related: ["publication:genome-sharing-review-2026"],
   },
   {
@@ -120,7 +126,7 @@ export const softwareEntries: SoftwareRecord[] = [
     kind: "software",
     id: "qr-code-generator",
     slug: "qr-code-generator",
-    title: "QR Code Generator",
+    title: "Custom-Styled QR Code Generator",
     summary: "Lightweight generator for producing QR codes that can be reused in posters, slides, and project materials.",
     date: 2026,
     topics: ["Utilities", "Research Communication", "Web Application"],
@@ -128,7 +134,10 @@ export const softwareEntries: SoftwareRecord[] = [
     type: "Utility Tool",
     purpose: "Research Communication",
     description: "A utility project for quickly creating QR codes for links and references in research-facing assets such as conference posters, presentation slides, and supporting documentation.",
-    links: { repository: "https://github.com/ecrum19/qr-code-generator" },
+    links: {
+      repository: "https://github.com/ecrum19/qr-code-generator",
+      website: "https://ecrum19.github.io/qr-code-generator/",
+    },
   },
   {
     kind: "software",
@@ -172,7 +181,10 @@ export const softwareEntries: SoftwareRecord[] = [
     type: "Semantic Vocabulary",
     purpose: "Semantic Vocabulary Reference",
     description: "This repository provides the VoRD vocabulary as a semantic resource intended for exploration, visualization, and documentation. It fits the same companion-resource pattern as other ontology-facing sites in the project and supports clearer inspection of vocabulary structure and intended usage.",
-    links: { repository: "https://github.com/ecrum19/vord" },
+    links: {
+      repository: "https://github.com/ecrum19/vord",
+      website: "https://ecrum19.github.io/vord/",
+    },
   },
   {
     kind: "software",
@@ -186,7 +198,10 @@ export const softwareEntries: SoftwareRecord[] = [
     type: "Technical Specification Draft",
     purpose: "Reproducible Query Execution",
     description: "This technical specification outlines materialization of SPARQL query records into a containerized environment so they can be easily reproduced, executed, and used as a cache for future query executions. It is infrastructure-oriented work that supports semantic data engineering and repeatable query-processing.",
-    links: { repository: "https://github.com/ecrum19/sparql-view-materialization-containers" },
+    links: {
+      repository: "https://github.com/ecrum19/sparql-view-materialization-containers",
+      website: "https://ecrum19.github.io/sparql-view-materialization-containers/",
+    },
   },
   {
     kind: "software",
@@ -200,6 +215,9 @@ export const softwareEntries: SoftwareRecord[] = [
     type: "Technical Specification Draft",
     purpose: "Standards Design",
     description: "This work establishes guidelines for linked data privacy permission handling and notification semantics for Linked Data Platform resources. It is a standard to be used by developers for use in the broader ecosystem of interoperable linked-data infrastructure design.",
-    links: { repository: "https://github.com/ecrum19/ldp-permissions-notifications-specification" },
+    links: {
+      repository: "https://github.com/ecrum19/ldp-permissions-notifications-specification",
+      website: "https://ecrum19.github.io/ldp-permissions-notifications-specification/",
+    },
   },
 ];

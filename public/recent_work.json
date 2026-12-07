@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:31:41.933Z",
+  "generatedAt": "2026-12-07T10:40:01.639Z",
   "baseIri": "https://eliascrum.info/",
   "datasetUrl": "https://eliascrum.info/recent_work.json",
   "sparqlGraphUrl": "https://eliascrum.info/recent_work.ttl",
@@ -223,30 +223,29 @@
       "itemUrl": "https://eliascrum.info/talks/posters/swat4hcls-2026"
     },
     {
-      "id": "Software:genome-sharing-paper-webpage",
+      "id": "Software:qr-code-generator",
       "type": "Software",
-      "title": "Genome Sharing Paper Webpage",
+      "title": "Custom-Styled QR Code Generator",
       "tags": [
-        "Companion Website",
-        "Public Data Resource",
-        "Clinical Genomics",
+        "Utility Tool",
         "Research Communication",
-        "Website",
-        "Companion Resource"
+        "Utilities",
+        "Research Communication",
+        "Web Application"
       ],
-      "slug": "genome-sharing-paper-webpage",
+      "slug": "qr-code-generator",
       "dateIso": "2026-01-01",
-      "summary": "Supporting website for the genomic sequence data sharing scoping review paper, intended to make national genome initiative data easier to browse, revisit, and update in the future.",
-      "url": "https://eliascrum.info/software/genome-sharing-paper-webpage",
-      "sourceUrl": "https://github.com/ecrum19/GenomeSharingPaper_Webpage",
-      "itemUrl": "https://eliascrum.info/software/genome-sharing-paper-webpage",
+      "summary": "Lightweight generator for producing QR codes that can be reused in posters, slides, and project materials.",
+      "url": "https://eliascrum.info/software/qr-code-generator",
+      "sourceUrl": "https://github.com/ecrum19/qr-code-generator",
+      "itemUrl": "https://eliascrum.info/software/qr-code-generator",
       "latestRelease": {
         "tagName": null,
         "name": "Latest update (main)",
-        "url": "https://github.com/ecrum19/GenomeSharingPaper_Webpage",
-        "publishedAt": "2026-03-19T11:59:08.000Z"
+        "url": "https://github.com/ecrum19/qr-code-generator",
+        "publishedAt": "2026-08-04T08:33:54.000Z"
       },
-      "latestReleaseDateIso": "2026-03-19"
+      "latestReleaseDateIso": "2026-08-04"
     },
     {
       "id": "Publication:genome-sharing-review-2026",
@@ -292,29 +291,30 @@
       "latestReleaseDateIso": "2026-02-11"
     },
     {
-      "id": "Software:qr-code-generator",
+      "id": "Software:genome-sharing-paper-webpage",
       "type": "Software",
-      "title": "QR Code Generator",
+      "title": "National Genomic Initiatives Map",
       "tags": [
-        "Utility Tool",
+        "Companion Website",
+        "Public Data Resource",
+        "Clinical Genomics",
         "Research Communication",
-        "Utilities",
-        "Research Communication",
-        "Web Application"
+        "Website",
+        "Companion Resource"
       ],
-      "slug": "qr-code-generator",
+      "slug": "genome-sharing-paper-webpage",
       "dateIso": "2026-01-01",
-      "summary": "Lightweight generator for producing QR codes that can be reused in posters, slides, and project materials.",
-      "url": "https://eliascrum.info/software/qr-code-generator",
-      "sourceUrl": "https://github.com/ecrum19/qr-code-generator",
-      "itemUrl": "https://eliascrum.info/software/qr-code-generator",
+      "summary": "Supporting website for the genomic sequence data sharing scoping review paper, intended to make national genome initiative data easier to browse, revisit, and update in the future.",
+      "url": "https://eliascrum.info/software/genome-sharing-paper-webpage",
+      "sourceUrl": "https://github.com/ecrum19/GenomeSharingPaper_Webpage",
+      "itemUrl": "https://eliascrum.info/software/genome-sharing-paper-webpage",
       "latestRelease": {
         "tagName": null,
         "name": "Latest update (main)",
-        "url": "https://github.com/ecrum19/qr-code-generator",
-        "publishedAt": "2026-08-04T08:33:54.000Z"
+        "url": "https://github.com/ecrum19/GenomeSharingPaper_Webpage",
+        "publishedAt": "2026-03-19T11:59:08.000Z"
       },
-      "latestReleaseDateIso": "2026-08-04"
+      "latestReleaseDateIso": "2026-03-19"
     },
     {
       "id": "Software:fed-survey-results-explorer",
