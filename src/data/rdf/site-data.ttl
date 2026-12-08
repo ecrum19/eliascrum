@@ -761,7 +761,7 @@
 <https://eliascrum.info/id/cv-section/volunteer-experience> rdf:type ec:CvSection .
 <https://eliascrum.info/id/cv-section/volunteer-experience> schema:name "Volunteer Experience" .
 <https://eliascrum.info/id/dataset/website> dcterms:description "RDF/Turtle projection of the TypeScript data modules under src/data." .
-<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-07T10:40:01.889Z"^^xsd:dateTime .
+<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-08T09:00:28.779Z"^^xsd:dateTime .
 <https://eliascrum.info/id/dataset/website> ec:hasCvProfile <https://eliascrum.info/id/cv-profile/elias-crum> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/google-scholar> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/orcid> .
@@ -2771,11 +2771,6 @@
 <https://eliascrum.info/id/tag/topic/knowledge-representation-6c3310dd> rdf:type ec:Tag .
 <https://eliascrum.info/id/tag/topic/knowledge-representation-6c3310dd> rdf:type ec:TopicTag .
 <https://eliascrum.info/id/tag/topic/knowledge-representation-6c3310dd> skos:prefLabel "Knowledge Representation" .
-<https://eliascrum.info/id/tag/topic/knowledge-respresentation-9220bf15> ec:isDeclaredOption "false"^^xsd:boolean .
-<https://eliascrum.info/id/tag/topic/knowledge-respresentation-9220bf15> ec:tagKind "topic" .
-<https://eliascrum.info/id/tag/topic/knowledge-respresentation-9220bf15> rdf:type ec:Tag .
-<https://eliascrum.info/id/tag/topic/knowledge-respresentation-9220bf15> rdf:type ec:TopicTag .
-<https://eliascrum.info/id/tag/topic/knowledge-respresentation-9220bf15> skos:prefLabel "Knowledge Respresentation" .
 <https://eliascrum.info/id/tag/topic/linked-data-200c16fc> ec:isDeclaredOption "false"^^xsd:boolean .
 <https://eliascrum.info/id/tag/topic/linked-data-200c16fc> ec:tagKind "topic" .
 <https://eliascrum.info/id/tag/topic/linked-data-200c16fc> rdf:type ec:Tag .
@@ -3222,7 +3217,7 @@
 <https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:hasAudienceGroupTag <https://eliascrum.info/id/tag/audience-group/semantic-web-researchers-7045b142> .
 <https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:hasAudienceSizeTag <https://eliascrum.info/id/tag/audience-size/small-10ac854a> .
 <https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/data-science-6363ac06> .
-<https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/knowledge-respresentation-9220bf15> .
+<https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/knowledge-representation-6c3310dd> .
 <https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/semantic-web-501ff810> .
 <https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:hasVenueTag <https://eliascrum.info/id/tag/venue/internal-meeting-5fbf8539> .
 <https://eliascrum.info/id/talk/sib-researchstay-reflection> ec:slidePath "/talks/slides/sib-researchstay-reflection.pdf" .

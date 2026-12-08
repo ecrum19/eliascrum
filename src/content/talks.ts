@@ -135,7 +135,7 @@ export const talkEntries: TalkRecord[] = [
     title: "SIB Research Stay Reflection",
     summary: "Reflected on outcomes from the SIB research stay, including technical gains and collaboration opportunities.",
     date: "2025-05-15",
-    topics: ["Semantic Web", "Data Science", "Knowledge Respresentation"],
+    topics: ["Semantic Web", "Data Science", "Knowledge Representation"],
     venueTags: ["Internal Meeting"],
     slides: { format: "pdf", source: "SIB-ReflectionUGent.pdf" },
     durationMinutes: 30,
