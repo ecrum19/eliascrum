@@ -14,10 +14,7 @@
       <p v-if="date" class="detail-date">{{ date }}</p>
     </div>
     <slot />
-    <div class="detail-actions">
-      <action-link :to="back.to" shape="pill" intent="back">{{
-        back.label
-      }}</action-link>
+    <div v-if="actions.length" class="detail-actions">
       <action-link
         v-for="action in actions"
         :key="action.label"
@@ -45,7 +42,6 @@
 </template>
 
 <script setup lang="ts">
-import type { RouteLocationRaw } from "vue-router";
 import EntryCard from "../ui/EntryCard.vue";
 import ContentHeading from "../ui/ContentHeading.vue";
 import ActionLink from "../ui/ActionLink.vue";
@@ -55,7 +51,6 @@ import type { DetailAction, DetailTag } from "./detail";
 withDefaults(
   defineProps<{
     title: string;
-    back: { to: RouteLocationRaw; label: string };
     kicker?: string;
     byline?: string;
     date?: string;

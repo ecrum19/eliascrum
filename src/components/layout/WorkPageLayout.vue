@@ -10,6 +10,7 @@
       />
 
       <div class="work-page-main">
+        <back-link v-if="back" class="work-page-back" :fallback="back.to" :fallback-label="back.label" />
         <slot />
       </div>
     </div>
@@ -18,7 +19,9 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
+import type { RouteLocationRaw } from "vue-router";
 import WorkToc, { type TocEntry } from "../WorkToc.vue";
+import BackLink from "../ui/BackLink.vue";
 
 /**
  * Shared shell for pages using the recurring "left TOC + right content" pattern.
@@ -27,9 +30,15 @@ import WorkToc, { type TocEntry } from "../WorkToc.vue";
 export default defineComponent({
   name: "WorkPageLayout",
   components: {
+    BackLink,
     WorkToc,
   },
   props: {
+    /** Pages a visitor goes into get a back link; `to` is where it leads when there is no previous page. */
+    back: {
+      type: Object as PropType<{ to: RouteLocationRaw; label: string } | null>,
+      default: null,
+    },
     tocEntries: {
       type: Array as PropType<TocEntry[]>,
       default: () => [],
@@ -86,6 +95,12 @@ export default defineComponent({
   min-width: 0;
   display: grid;
   gap: var(--work-main-gap, 16px);
+}
+
+/* Sits just above the first panel, closer to it than the panels are to each other. */
+.work-page-back {
+  justify-self: start;
+  margin: 0 0 -6px;
 }
 
 @media (max-width: 1080px) {

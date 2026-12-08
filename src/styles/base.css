@@ -43,7 +43,6 @@ a {
 
 .btn-detail,
 .btn-pdf,
-.btn-back,
 .btn-external {
   display: inline-flex;
   align-items: center;
@@ -106,22 +105,6 @@ a {
   box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.24) !important;
 }
 
-.btn-back {
-  border-radius: var(--radius-md) !important;
-  border: 1px solid rgba(56, 189, 248, 0.55) !important;
-  background: rgba(56, 189, 248, 0.13) !important;
-}
-
-.btn-back:hover {
-  border-color: rgba(56, 189, 248, 0.78) !important;
-  background: rgba(56, 189, 248, 0.2) !important;
-}
-
-.btn-back:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.36) !important;
-}
-
 :root[data-theme="light"] .btn-detail {
   border-color: rgba(143, 107, 31, 0.62) !important;
   background: rgba(143, 107, 31, 0.14) !important;
@@ -130,16 +113,6 @@ a {
 :root[data-theme="light"] .btn-detail:hover {
   border-color: rgba(143, 107, 31, 0.8) !important;
   background: rgba(143, 107, 31, 0.2) !important;
-}
-
-:root[data-theme="light"] .btn-back {
-  border-color: rgba(13, 79, 136, 0.48) !important;
-  background: rgba(13, 79, 136, 0.12) !important;
-}
-
-:root[data-theme="light"] .btn-back:hover {
-  border-color: rgba(13, 79, 136, 0.68) !important;
-  background: rgba(13, 79, 136, 0.2) !important;
 }
 
 :root[data-theme="light"] .btn-external {

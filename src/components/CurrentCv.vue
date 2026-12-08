@@ -5,6 +5,7 @@
     toc-title='CV'
     max-width='min(1920px, 97vw)'
     page-padding='0 16px 28px'
+    :back="{ to: '/about', label: 'Back to About' }"
   >
     <section id='cv-overview' class='work-section toc-anchor'>
       <header class='cv-header'>

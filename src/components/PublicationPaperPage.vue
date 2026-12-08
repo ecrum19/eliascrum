@@ -13,7 +13,6 @@
         :title="publication.title"
         :byline="publication.authors"
         :date="dateLabel(publication.date)"
-        :back="back"
         :actions="paperOpenHref ? [{ label: paperOpenLabel, href: paperOpenHref }] : []"
         :tags="tags"
       />

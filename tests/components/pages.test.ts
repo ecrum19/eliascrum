@@ -34,6 +34,9 @@ describe("page content and navigation", () => {
     expect(wrapper.text()).toContain("Ph.D. Candidate");
     expect(wrapper.find('a[href="/about/cv"]').exists()).toBe(true);
     expect(wrapper.find('a[href*="/about/fellowships/"]').exists()).toBe(true);
+    const about = wrapper.get("#aboutMe");
+    expect(about.get('a[href^="mailto:"]').text()).toBe("Email me");
+    expect(about.get('a[href*="linkedin.com/in/"]').attributes("target")).toBe("_blank");
     const [latest] = getRecentHomepageUpdates(1);
     expect(wrapper.get("#recentWork").text()).toContain(latest.title);
   });

@@ -6,9 +6,10 @@
     :show-toc="found"
     max-width="min(1780px, 97vw)"
     page-padding="0 16px 28px"
+    :back="back"
   >
     <slot v-if="found" />
-    <detail-header v-else :title="notFoundTitle" :back="back">
+    <detail-header v-else :title="notFoundTitle">
       <p class="detail-not-found">{{ notFoundMessage }}</p>
     </detail-header>
   </work-page-layout>

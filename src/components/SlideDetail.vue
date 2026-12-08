@@ -12,7 +12,6 @@
         :kicker="['Talk', ...talk.venueTags].join(' • ')"
         :title="talk.title"
         :date="dateLabel(talk.date)"
-        :back="back"
         :actions="actions"
         :tags="tags"
       />

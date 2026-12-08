@@ -22,7 +22,7 @@ withDefaults(
     to?: RouteLocationRaw;
     href?: string;
     shape?: "card" | "pill";
-    intent?: "detail" | "back" | "external" | "pdf";
+    intent?: "detail" | "external" | "pdf";
   }>(),
   { href: "", shape: "card", intent: "external" },
 );

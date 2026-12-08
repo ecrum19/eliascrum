@@ -12,7 +12,6 @@
         :kicker="sectionTitle"
         :title="software.title"
         :date="dateLabel(software.date)"
-        :back="back"
         :actions="actions"
         :tags="tags"
       />

@@ -79,6 +79,6 @@ describe("Software catalog UI", () => {
     await router.push("/software/missing");
     await flushPromises();
     expect(wrapper.text()).toContain("Software item not found");
-    expect(wrapper.get('a[href="/software"]').text()).toBe("Back to Software");
+    expect(wrapper.get(".back-link").attributes("href")).toBe("/software");
   });
 });

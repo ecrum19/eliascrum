@@ -29,7 +29,7 @@ describe("item pages", () => {
       expect(header.element.tagName).toBe("HEADER");
       expect(header.find("h1").exists()).toBe(true);
       expect(header.find(".detail-date").text()).toMatch(/^\d{4}|Ongoing|Undated/);
-      expect(header.get(`a[href="${page.back}"]`).text()).toMatch(/^Back to /);
+      expect(wrapper.get(`.back-link[href="${page.back}"]`).text()).toMatch(/Back to /);
       expect(header.findAll(".detail-tags a").length).toBeGreaterThan(0);
       const ids = sectionIds(wrapper.element);
       expect(ids.slice(0, 2)).toEqual(["detail-overview", "detail-summary"]);

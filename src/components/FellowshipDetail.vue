@@ -5,6 +5,7 @@
     toc-title="Fellowship"
     max-width="min(1780px, 97vw)"
     page-padding="0 16px 28px"
+    :back="{ to: '/about', label: 'Back to About' }"
   >
     <section id="fellowship-overview" class="work-section toc-anchor">
       <header class="fellowship-header">
@@ -12,7 +13,6 @@
         <h1>{{ fellowship.title }}</h1>
         <p class="fellowship-summary">{{ fellowship.summary }}</p>
         <div class="fellowship-actions">
-          <router-link to="/about" class="fellowship-action-btn btn-back">Back to About</router-link>
           <a
             :href="projectDescriptionPdfHref"
             target="_blank"

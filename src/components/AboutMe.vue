@@ -127,6 +127,14 @@
             </p>
           </div>
           <div class="about-links-row">
+            <a class="about-detail-btn btn-external" :href="emailHref">Email me</a>
+            <a
+              class="about-detail-btn btn-external"
+              :href="linkedInHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Message me on LinkedIn</a
+            >
             <router-link class="about-detail-btn btn-detail" :to="fellowshipDetailPath">
               Fellowship Details
             </router-link>
@@ -163,6 +171,7 @@ import { defineComponent } from "vue";
 import { getRecentHomepageUpdates, type HomepageUpdate } from "../data/homepageUpdates";
 import { researchProfileLinks, type ExternalProfileLink } from "../content/profiles";
 import { getFellowshipDetailPath } from "../data/fellowshipData";
+import { cvProfile } from "../data/cvData";
 
 interface ResearchTopicLink {
   label: string;
@@ -186,6 +195,11 @@ const RESEARCH_TOPICS: [label: string, destination: TopicDestination][] = [
   ["Federated Querying", "Software"],
 ];
 
+/** The contact links come from the CV, so they stay in step with it. */
+function contactHref(label: string): string {
+  return cvProfile.contacts.find((contact) => contact.label === label)?.href ?? "";
+}
+
 export default defineComponent({
   name: "AboutMe",
   computed: {
@@ -194,6 +208,14 @@ export default defineComponent({
     },
     recentUpdates(): HomepageUpdate[] {
       return getRecentHomepageUpdates(1);
+    },
+    /** Opens the visitor's mail app with a new message, subject filled in. */
+    emailHref(): string {
+      return `${contactHref("Email")}?subject=${encodeURIComponent("Hello from eliascrum.info")}`;
+    },
+    /** LinkedIn has no public link that opens a message, so this opens the profile with its Message button. */
+    linkedInHref(): string {
+      return contactHref("LinkedIn");
     },
     fellowshipDetailPath(): string {
       return getFellowshipDetailPath();
