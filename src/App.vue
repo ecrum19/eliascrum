@@ -282,7 +282,7 @@ export default defineComponent({
 
 .app-main {
   flex: 1 0 auto;
-  padding: 94px 0 20px;
+  padding: 94px 0 0;
 }
 
 .page-fade-enter-active,
