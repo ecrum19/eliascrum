@@ -5,10 +5,10 @@
   "firstCommitDate": "2024-03-20",
   "initialPriceDate": "2024-03-20",
   "initialPrice": 148.74,
-  "currentDate": "2026-12-04",
-  "currentClose": 285.39,
-  "changeAmount": 136.65,
-  "changePercent": 91.87,
+  "currentDate": "2026-12-07",
+  "currentClose": 287.75,
+  "changeAmount": 139.01,
+  "changePercent": 93.46,
   "source": "Yahoo Finance",
   "sourceUrl": "https://finance.yahoo.com/quote/GOOGL/"
 }
