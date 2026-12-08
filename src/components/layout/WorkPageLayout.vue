@@ -1,6 +1,10 @@
 <template>
   <section class="work-page-shell w3-content w3-margin-top" :style="shellStyle">
-    <div class="work-page-layout">
+    <div
+      class="work-page-layout"
+      :class="{ 'work-page-layout-back-row': back && showToc }"
+    >
+      <back-link v-if="back" class="work-page-back" :fallback="back.to" :fallback-label="back.label" />
       <work-toc
         v-if="showToc"
         :entries="tocEntries"
@@ -10,7 +14,6 @@
       />
 
       <div class="work-page-main">
-        <back-link v-if="back" class="work-page-back" :fallback="back.to" :fallback-label="back.label" />
         <slot />
       </div>
     </div>
@@ -101,6 +104,24 @@ export default defineComponent({
 .work-page-back {
   justify-self: start;
   margin: 0 0 -6px;
+}
+
+/* Beside the contents rail, the back link takes a row of its own so the rail starts level with the first panel. */
+@media (min-width: 1081px) {
+  .work-page-layout-back-row > .work-page-back {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .work-page-layout-back-row > .work-toc-shell {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .work-page-layout-back-row > .work-page-main {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
 
 @media (max-width: 1080px) {
