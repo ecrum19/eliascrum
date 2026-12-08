@@ -526,7 +526,6 @@ a {
 
 /* About */
 #intro {
-  max-width: 72ch;
   font-size: var(--font-size-body-xl);
   line-height: 1.65;
 }
@@ -579,7 +578,6 @@ a {
 }
 
 .home-latest-title {
-  max-width: 40ch;
   margin: 0;
   font-family: var(--content-heading-font);
   font-size: clamp(1.45rem, 2vw, 1.9rem);
@@ -588,7 +586,6 @@ a {
 }
 
 .home-latest-summary {
-  max-width: 68ch;
   margin: 12px 0 0;
   color: var(--text-muted);
   font-size: var(--font-size-body-lg);
