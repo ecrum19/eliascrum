@@ -48,7 +48,7 @@ export default defineComponent({
     },
     pagePadding: {
       type: String,
-      default: "0 12px 118px",
+      default: "0 12px 28px",
     },
     tocTopOffset: {
       type: Number,

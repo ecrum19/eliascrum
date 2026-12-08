@@ -80,7 +80,10 @@
         <section class="home-sidebar-section" aria-labelledby="home-topics">
           <h2 id="home-topics" class="home-label">Research topics</h2>
           <p class="home-sidebar-copy">
-            Browse the site by recurring research themes across publications and talks.
+            Recurring themes across my
+            <span class="home-topic-key" data-destination="Publications">publications</span>,
+            <span class="home-topic-key" data-destination="Talks">talks</span>, and
+            <span class="home-topic-key" data-destination="Software">software</span>.
           </p>
           <div id="keywords" class="home-topic-tags">
             <router-link
@@ -100,10 +103,10 @@
         <section id="aboutMe" class="home-panel" aria-labelledby="home-about">
           <h2 id="home-about" class="home-label">About me</h2>
           <div id="intro">
-            <p class="home-lead">
+            <p>
               I am a researcher and developer working at the intersection of
               <strong>genomics, healthcare, and Web technologies</strong>. My ambition is to work
-              towards enabling personalized medicine from the technical side… specifically through
+              towards enabling personalized medicine from the technical side, specifically through
               making genomic data more interoperable, integratable, and sharable while respecting
               individual privacy and existing technological constraints.
             </p>
@@ -120,7 +123,7 @@
             </p>
             <p>
               If you come across anything you think I may find interesting please don't hesitate to
-              reach out! (p.s. I find lots of things interesting :) )
+              reach out! (p.s. I find lots of things interesting 🙂)
             </p>
           </div>
           <div class="about-links-row">
@@ -163,20 +166,24 @@ import { getFellowshipDetailPath } from "../data/fellowshipData";
 
 interface ResearchTopicLink {
   label: string;
-  destination: "Publications" | "Talks";
+  destination: TopicDestination;
   to: { path: string; query: Record<string, string> };
 }
 
-/** Each topic opens the listing where it recurs, filtered to that topic. */
-const RESEARCH_TOPICS: [label: string, destination: ResearchTopicLink["destination"]][] = [
+type TopicDestination = "Publications" | "Talks" | "Software";
+
+/** Each topic opens the listing it is most tied to; the software ones recur across several projects. */
+const RESEARCH_TOPICS: [label: string, destination: TopicDestination][] = [
   ["Clinical Genomics", "Publications"],
   ["Semantic Web", "Publications"],
-  ["Semantic Querying", "Talks"],
-  ["Solid", "Talks"],
   ["Data Privacy", "Publications"],
   ["Bioinformatics", "Publications"],
   ["Knowledge Representation", "Publications"],
+  ["Semantic Querying", "Talks"],
+  ["Solid", "Talks"],
   ["Data Science", "Talks"],
+  ["Ontology Engineering", "Software"],
+  ["Federated Querying", "Software"],
 ];
 
 export default defineComponent({
@@ -206,7 +213,7 @@ export default defineComponent({
 .home {
   max-width: min(1640px, 97vw);
   margin: 0 auto;
-  padding: 18px 10px 128px;
+  padding: 18px 10px 28px;
   color: var(--page-text);
 }
 
@@ -264,7 +271,7 @@ a {
   margin: 20px 0 22px;
   background: linear-gradient(
     90deg,
-    rgba(var(--accent-ink-rgb), 0.85) 0 48px,
+    var(--link-color) 0 48px,
     transparent 48px 56px,
     var(--surface-outline) 56px 60%,
     transparent
@@ -294,7 +301,7 @@ a {
 /* Section labels, in the site's eyebrow style but set in monospace. */
 .home-label {
   margin: 0 0 14px;
-  color: rgba(var(--accent-ink-rgb), 0.92);
+  color: var(--link-color);
   font-family: var(--font-family-mono);
   font-size: var(--font-size-caption);
   font-weight: 500;
@@ -410,7 +417,7 @@ a {
 
 .home-profile-link:hover {
   background: var(--nav-hover-bg);
-  border-color: rgba(var(--accent-rgb), 0.5);
+  border-color: color-mix(in srgb, var(--link-color) 60%, transparent);
 }
 
 .home-profile-icon {
@@ -433,30 +440,57 @@ a {
   z-index: 1;
 }
 
+/* One colour per listing a topic opens; the same colours mark the words in the copy above. */
+.home [data-destination="Publications"] {
+  --topic-rgb: 20, 184, 166;
+  --topic-ink: #5eead4;
+}
+
+.home [data-destination="Talks"] {
+  --topic-rgb: 168, 85, 247;
+  --topic-ink: #c4b5fd;
+}
+
+.home [data-destination="Software"] {
+  --topic-rgb: 245, 158, 11;
+  --topic-ink: #fcd34d;
+}
+
+[data-theme="light"] .home [data-destination="Publications"] {
+  --topic-ink: #0f766e;
+}
+
+[data-theme="light"] .home [data-destination="Talks"] {
+  --topic-ink: #7e22ce;
+}
+
+[data-theme="light"] .home [data-destination="Software"] {
+  --topic-ink: #854d0e;
+}
+
+.home-topic-key {
+  color: var(--topic-ink);
+  font-weight: 500;
+}
+
 .home-topic-tag {
   position: relative;
   display: inline-flex;
   align-items: center;
   padding: 3px 9px;
-  border: 1px solid rgba(20, 184, 166, 0.44);
+  border: 1px solid rgba(var(--topic-rgb), 0.5);
   border-radius: var(--radius-sm);
-  background: rgba(20, 184, 166, 0.12);
-  color: #06453f !important;
+  background: rgba(var(--topic-rgb), 0.14);
+  color: var(--topic-ink) !important;
   font-size: var(--font-size-body-sm);
   line-height: 1.25;
   transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
-[data-theme="dark"] .home-topic-tag {
-  border-color: rgba(20, 184, 166, 0.5);
-  background: rgba(20, 184, 166, 0.18);
-  color: #d2fff4 !important;
-}
-
 .home-topic-tag:hover {
   z-index: 2;
-  border-color: rgba(20, 184, 166, 0.8);
-  background: rgba(20, 184, 166, 0.26);
+  border-color: rgba(var(--topic-rgb), 0.85);
+  background: rgba(var(--topic-rgb), 0.26);
 }
 
 /* Names the listing a topic opens, above the tag on hover or keyboard focus. */
@@ -468,8 +502,8 @@ a {
   transform: translateX(-50%);
   padding: 2px 6px;
   border-radius: var(--radius-sm);
-  background: rgba(13, 148, 136, 0.96);
-  color: #021413;
+  background: rgba(var(--topic-rgb), 0.96);
+  color: #0b0b0c;
   font-family: var(--font-family-mono);
   font-size: var(--font-size-micro);
   letter-spacing: 0.06em;
@@ -486,7 +520,7 @@ a {
 }
 
 .home-topic-tag:focus-visible {
-  outline: 2px solid rgba(var(--accent-rgb), 0.6);
+  outline: 2px solid rgba(var(--topic-rgb), 0.7);
   outline-offset: 2px;
 }
 
@@ -494,16 +528,15 @@ a {
 #intro {
   max-width: 72ch;
   font-size: var(--font-size-body-xl);
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
 #intro p {
-  margin: 0 0 0.9em;
+  margin: 0 0 1em;
 }
 
-#intro .home-lead {
-  font-size: var(--font-size-prose-l);
-  line-height: 1.5;
+#intro p:last-child {
+  margin-bottom: 0;
 }
 
 #intro a {
@@ -516,7 +549,7 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 22px;
 }
 
 .about-detail-btn {
@@ -526,7 +559,7 @@ a {
 /* Latest highlight: one entry, marked by the same accent line as the active contents link. */
 .home-latest {
   padding: 2px 0 2px 18px;
-  border-left: 2px solid rgba(var(--accent-ink-rgb), 0.7);
+  border-left: 2px solid color-mix(in srgb, var(--link-color) 75%, transparent);
 }
 
 .home-latest-meta {
@@ -590,7 +623,7 @@ a {
 
 @media (max-width: 768px) {
   .home {
-    padding: 10px 8px 118px;
+    padding: 10px 8px 28px;
   }
 
   .home-masthead {
@@ -603,10 +636,6 @@ a {
 
   .home-name {
     font-size: clamp(1.8rem, 8vw, 2.6rem);
-  }
-
-  #intro .home-lead {
-    font-size: var(--font-size-body-xl);
   }
 
   .home-panel {

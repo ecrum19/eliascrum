@@ -84,7 +84,7 @@ export default defineComponent({
 
 <style scoped>
 #blogs {
-  padding: 0 16px 140px;
+  padding: 0 16px 28px;
 }
 
 .blogs-shell {
@@ -154,7 +154,7 @@ export default defineComponent({
 
 @media (max-width: 768px) {
   #blogs {
-    padding: 0 10px 132px;
+    padding: 0 10px 28px;
   }
 
   .blogs-header,

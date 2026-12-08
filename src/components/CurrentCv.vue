@@ -4,7 +4,7 @@
     :toc-entries='tocEntries'
     toc-title='CV'
     max-width='min(1920px, 97vw)'
-    page-padding='0 16px 140px'
+    page-padding='0 16px 28px'
   >
     <section id='cv-overview' class='work-section toc-anchor'>
       <header class='cv-header'>
@@ -1182,7 +1182,7 @@ export default defineComponent({
 
 @media (max-width: 768px) {
   #cv {
-    padding: 0 10px 132px;
+    padding: 0 10px 28px;
     --work-main-gap: 14px;
   }
 

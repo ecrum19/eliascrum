@@ -19,6 +19,7 @@ import {
   entryPath,
   posterCatalog,
   publicationCatalog,
+  softwareCatalog,
   talkCatalog,
 } from "../../src/content/catalog";
 import type { PresentationRecord } from "../../src/content/presentationDetails";
@@ -35,6 +36,26 @@ describe("page content and navigation", () => {
     expect(wrapper.find('a[href*="/about/fellowships/"]').exists()).toBe(true);
     const [latest] = getRecentHomepageUpdates(1);
     expect(wrapper.get("#recentWork").text()).toContain(latest.title);
+  });
+  it("points every landing topic at a listing with entries on that topic", async () => {
+    const { wrapper } = await mountPage(AboutMe, "/about");
+    const entriesFor: Record<string, { topics: string[] }[]> = {
+      Publications: publicationCatalog.entries,
+      Talks: [...talkCatalog.entries, ...posterCatalog.entries],
+      Software: softwareCatalog.entries,
+    };
+    const topics = wrapper.findAll("#keywords a");
+    expect(new Set(topics.map((topic) => topic.attributes("data-destination")))).toEqual(
+      new Set(Object.keys(entriesFor)),
+    );
+    for (const topic of topics) {
+      const destination = topic.attributes("data-destination") ?? "";
+      expect(topic.attributes("href")).toContain(`/${destination.toLowerCase()}?`);
+      expect(
+        entriesFor[destination].some((entry) => entry.topics.includes(topic.text())),
+        topic.text(),
+      ).toBe(true);
+    }
   });
   it("provides both CV downloads and toggles the focus filter", async () => {
     const { wrapper } = await mountPage(CurrentCv, "/about/cv");

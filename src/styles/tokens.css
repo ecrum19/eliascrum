@@ -1,5 +1,7 @@
 /* Global design tokens. Theme overrides belong here. */
 :root {
+  /* Native scrollbars and form controls follow the theme. */
+  color-scheme: dark;
   --font-family-base: "KoHo", sans-serif;
   --font-family-heading: "KoHo", sans-serif;
   --font-family-display: "Cinzel", serif;
@@ -58,6 +60,7 @@
 }
 
 :root[data-theme="light"] {
+  color-scheme: light;
   --page-background: #f6f3ed;
   --page-text: #10243b;
   --text-muted: rgba(16, 36, 59, 0.88);

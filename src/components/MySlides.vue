@@ -3,7 +3,7 @@
     id="talks"
     :toc-entries="tocEntries"
     max-width="min(1780px, 97vw)"
-    page-padding="0 16px 140px"
+    page-padding="0 16px 28px"
   >
     <section id="talks-overview" class="work-section">
       <header class="talks-header">
@@ -216,7 +216,7 @@ watch(
 
 @media (max-width: 768px) {
   #talks {
-    padding: 0 10px 132px;
+    padding: 0 10px 28px;
   }
 
   .talks-header {

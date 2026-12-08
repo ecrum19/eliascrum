@@ -4,7 +4,7 @@
     :toc-entries="tocEntries"
     toc-title="Fellowship"
     max-width="min(1780px, 97vw)"
-    page-padding="0 16px 140px"
+    page-padding="0 16px 28px"
   >
     <section id="fellowship-overview" class="work-section toc-anchor">
       <header class="fellowship-header">
@@ -251,7 +251,7 @@ export default defineComponent({
 
 @media (max-width: 780px) {
   #fellowship-detail {
-    padding: 0 10px 118px;
+    padding: 0 10px 28px;
   }
 
   .fellowship-header,

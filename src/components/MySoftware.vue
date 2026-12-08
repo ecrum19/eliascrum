@@ -3,7 +3,7 @@
     id="software-page"
     :toc-entries="tocEntries"
     max-width="min(1920px, 97vw)"
-    page-padding="0 12px 118px"
+    page-padding="0 12px 28px"
   >
     <section id="software-overview" class="work-section">
       <header class="software-header">
@@ -246,7 +246,7 @@ watch(
 
 @media (max-width: 768px) {
   #software-page {
-    padding: 0 8px 118px;
+    padding: 0 8px 28px;
     --work-main-gap: 16px;
   }
   .software-header {

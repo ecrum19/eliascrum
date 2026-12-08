@@ -5,7 +5,7 @@
     :toc-title="tocTitle"
     :show-toc="found"
     max-width="min(1780px, 97vw)"
-    page-padding="0 16px 140px"
+    page-padding="0 16px 28px"
   >
     <slot v-if="found" />
     <detail-header v-else :title="notFoundTitle" :back="back">
