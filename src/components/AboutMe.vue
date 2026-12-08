@@ -8,7 +8,7 @@
       </div>
     </header>
     <!-- A coordinate ruler, as in a genome browser track or a code editor margin. -->
-    <div class="home-ruler" aria-hidden="true"></div>
+    <div class="home-rule" aria-hidden="true"></div>
 
     <div id="entry" class="home-grid">
       <aside id="genInfo" class="home-panel home-sidebar" aria-label="Profile">
@@ -101,31 +101,26 @@
           <h2 id="home-about" class="home-label">About me</h2>
           <div id="intro">
             <p class="home-lead">
-              I am a 3rd year PhD candidate in the
-              <a href="https://knows.idlab.ugent.be/">KNoWS group</a>
-              of IDLab at Ghent University and the Digital Precision Biosystems group of
-              <a href="https://vito.be/en/healthy-living-environment">VITO NV</a>.
+              I am a researcher and developer working at the intersection of
+              <strong>genomics, healthcare, and Web technologies</strong>. My ambition is to work
+              towards enabling personalized medicine from the technical side… specifically through
+              making genomic data more interoperable, integratable, and sharable while respecting
+              individual privacy and existing technological constraints.
             </p>
             <p>
-              I am funded through the
+              I am a third-year PhD candidate in the
+              <a href="https://knows.idlab.ugent.be/">KNoWS group</a>
+              of IDLab at Ghent University and the Digital Precision Biosystems group at
+              <a href="https://vito.be/en/healthy-living-environment">VITO</a>, supported by a
               <a
                 href="https://www.fwo.be/en/support-programmes/all-calls/phd/phd-fellowship-strategic-basic-research/"
-                >PhD fellowship - strategic basic research</a
+                >Strategic Basic Research PhD Fellowship</a
               >
-              from the Research Foundation - Flanders (FWO).
+              from the Research Foundation – Flanders (FWO).
             </p>
             <p>
-              My PhD, PErsoNal Genome QUery IN health care and clinical practice
-              (<i>PENGQUIN</i>), is investigating the integration of cutting-edge decentralized
-              storage and semantic web technologies to innovate in the field of personal genomic
-              data storage and usage. Specifically, I am interested in the topics of genomic data
-              knowledge graph generation, data linking, ontology definition, data privacy policy
-              enforcement, federated SPARQL querying, and scalable decentralized data storage
-              approaches.
-            </p>
-            <p>
-              More generally, I am passionate about building things that improve the world around
-              me, especially in the realms of genomics and healthcare.
+              If you come across anything you think I may find interesting please don't hesitate to
+              reach out! (p.s. I find lots of things interesting :) )
             </p>
           </div>
           <div class="about-links-row">
@@ -263,17 +258,17 @@ a {
   letter-spacing: 0.02em;
 }
 
-/* One hairline with fine ticks every 12px and a longer tick every 120px. */
-.home-ruler {
-  --tick: var(--surface-outline);
-  height: 9px;
+/* A short accent stroke, a small gap, then a hairline that fades out toward the right. */
+.home-rule {
+  height: 1px;
   margin: 20px 0 22px;
-  background:
-    linear-gradient(var(--tick), var(--tick)) top / 100% 1px no-repeat,
-    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 120px) top left / 100% 9px
-      no-repeat,
-    repeating-linear-gradient(90deg, var(--tick) 0 1px, transparent 1px 12px) top left / 100% 4px
-      no-repeat;
+  background: linear-gradient(
+    90deg,
+    rgba(var(--accent-ink-rgb), 0.85) 0 48px,
+    transparent 48px 56px,
+    var(--surface-outline) 56px 60%,
+    transparent
+  );
 }
 
 .home-grid {
