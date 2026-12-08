@@ -33,7 +33,7 @@ const requested = ref(!shouldDeferPdfPreviews());
   width: 100%;
   min-height: 75vh;
   border: 1px solid var(--surface-outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
 }
 
 @media (max-width: 768px) {

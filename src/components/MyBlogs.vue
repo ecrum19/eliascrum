@@ -95,8 +95,8 @@ export default defineComponent({
 .blogs-header,
 .blog-card {
   background: var(--surface-bg);
-  outline: 2px solid var(--surface-outline);
-  border-radius: 14px;
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-lg);
   padding: 16px 20px;
 }
 
@@ -122,7 +122,7 @@ export default defineComponent({
 .blog-date,
 .blog-category {
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 2px 10px;
   font-size: var(--font-size-meta);
 }

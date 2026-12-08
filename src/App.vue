@@ -32,7 +32,7 @@
         @canplay="activateBackgroundVideo"
       ></video>
     </div>
-    <main class="app-main" :class="{ 'app-main--compact': !isHomeRoute }">
+    <main class="app-main">
       <router-view v-slot="{ Component }">
         <transition name="page-fade" mode="out-in">
           <component :is="Component" :key="$route.path" />
@@ -110,11 +110,6 @@ export default defineComponent({
       removePerformanceSignalListeners: null,
       isSearchOpen: false,
     };
-  },
-  computed: {
-    isHomeRoute(): boolean {
-      return this.$route.path === "/about" || this.$route.path === "/";
-    },
   },
   methods: {
     applyTheme(theme: ThemeMode) {
@@ -287,11 +282,7 @@ export default defineComponent({
 
 .app-main {
   flex: 1 0 auto;
-  padding: 170px 0 20px;
-}
-
-.app-main.app-main--compact {
-  padding-top: 94px;
+  padding: 94px 0 20px;
 }
 
 .page-fade-enter-active,
@@ -332,10 +323,6 @@ export default defineComponent({
 
 @media (max-width: 768px) {
   .app-main {
-    padding-top: 140px;
-  }
-
-  .app-main.app-main--compact {
     padding-top: 78px;
   }
 }

@@ -164,7 +164,7 @@ async function copyBibtex() {
   font-size: var(--font-size-label);
   line-height: 1.4;
   padding: 8px 10px;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--surface-outline);
   background: rgba(0, 0, 0, 0.28);
 }
@@ -177,7 +177,7 @@ async function copyBibtex() {
   width: 28px;
   height: 28px;
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--page-text);
   display: inline-flex;

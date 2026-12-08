@@ -288,10 +288,10 @@ export default defineComponent({
   flex-direction: column;
   gap: 14px;
   padding: 16px 18px;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--surface-outline);
   background: color-mix(in srgb, var(--surface-bg) 95%, transparent);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-float);
 }
 
 .spotlight-input-row {
@@ -299,7 +299,7 @@ export default defineComponent({
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 10px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--surface-outline);
   padding: 10px 12px;
   background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
@@ -342,7 +342,7 @@ export default defineComponent({
   display: inline-flex;
   align-self: flex-start;
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 3px;
   gap: 4px;
   background: color-mix(in srgb, var(--surface-bg) 86%, transparent);
@@ -356,7 +356,7 @@ export default defineComponent({
 
 .spotlight-mode-btn {
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--page-text);
   padding: 7px 12px;
@@ -370,10 +370,6 @@ export default defineComponent({
   background: var(--nav-hover-bg);
 }
 
-.spotlight-mode-btn:hover {
-  transform: translateY(-1px);
-}
-
 .spotlight-sparql-shell {
   display: grid;
   gap: 10px;
@@ -384,7 +380,7 @@ export default defineComponent({
   min-height: 120px;
   max-height: 220px;
   resize: vertical;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--surface-outline);
   background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
   color: var(--page-text);
@@ -397,7 +393,7 @@ export default defineComponent({
 .spotlight-run-query {
   justify-self: flex-start;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: var(--nav-hover-bg);
   color: var(--page-text);
   padding: 8px 14px;
@@ -437,7 +433,7 @@ export default defineComponent({
   width: 100%;
   text-align: left;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 9px 11px;
   background: color-mix(in srgb, var(--surface-bg) 80%, transparent);
   color: var(--page-text);
@@ -449,7 +445,6 @@ export default defineComponent({
 
 .spotlight-result:hover {
   border-color: var(--surface-outline);
-  transform: translateY(-1px);
   background: color-mix(in srgb, var(--surface-bg) 72%, transparent);
 }
 
@@ -518,7 +513,7 @@ export default defineComponent({
 
 kbd {
   background: var(--nav-hover-bg);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 2px 5px;
   font-size: var(--font-size-micro);
 }
@@ -533,7 +528,7 @@ kbd {
   .spotlight-panel {
     width: min(980px, 100%);
     max-height: 84vh;
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     padding: 12px;
   }
 

@@ -106,7 +106,7 @@ defineEmits<{ "update:open": [value: boolean]; clear: [] }>();
 
 .filter-clear-btn {
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--page-text);
   padding: 4px 11px;

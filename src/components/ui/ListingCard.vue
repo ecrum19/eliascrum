@@ -65,7 +65,7 @@ defineEmits<{ date: [] }>();
   top: 16px;
   right: 20px;
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 5px 12px;
   background: transparent;
   font-weight: 700;

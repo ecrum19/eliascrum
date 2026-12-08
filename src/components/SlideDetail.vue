@@ -162,7 +162,7 @@ const tocEntries = computed(() =>
 <style scoped>
 .slide-embed {
   border: 1px solid var(--surface-outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: #0f0f0f;
 }

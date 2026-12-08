@@ -159,8 +159,8 @@ watch(
 
 .talks-header {
   background: var(--surface-bg);
-  outline: 2px solid var(--surface-outline);
-  border-radius: 14px;
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-lg);
   padding: 18px 22px;
 }
 

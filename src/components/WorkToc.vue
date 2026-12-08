@@ -364,8 +364,8 @@ export default defineComponent({
   max-height: auto;
   overflow: hidden;
   background: var(--surface-bg);
-  outline: 2px solid var(--surface-outline);
-  border-radius: 14px;
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-lg);
   padding: 10px;
   display: grid;
   gap: 8px;
@@ -379,12 +379,12 @@ export default defineComponent({
 .work-toc-shell-collapsed {
   width: var(--toc-collapsed-width);
   padding: 6px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
 }
 
 .work-toc-toggle {
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--page-text);
   padding: 8px 12px;
@@ -433,7 +433,7 @@ export default defineComponent({
   align-items: center;
   width: 100%;
   min-height: 40px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 0;
 }
 
@@ -454,7 +454,7 @@ export default defineComponent({
 
 .work-toc-nav {
   display: grid;
-  gap: 8px;
+  gap: 2px;
   overflow: auto;
   max-height: 2000px;
   opacity: 1;
@@ -473,13 +473,13 @@ export default defineComponent({
 }
 
 .work-toc-link {
-  border: 1px solid var(--surface-outline);
-  border-radius: 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--page-text);
   text-decoration: none;
   text-align: left;
-  padding: 8px 10px;
+  padding: 6px 10px;
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: center;
@@ -492,16 +492,14 @@ export default defineComponent({
 
 .work-toc-link:hover {
   background: var(--nav-hover-bg);
-  transform: translateY(-1px);
 }
 
 .work-toc-link-active {
-  border-color: rgba(var(--accent-rgb), 0.56);
   background: rgba(var(--accent-rgb), 0.12);
+  box-shadow: inset 2px 0 0 rgba(var(--accent-rgb), 0.85);
 }
 
 .work-toc-link-parent-active {
-  border-color: rgba(var(--accent-rgb), 0.34);
   background: rgba(var(--accent-rgb), 0.06);
 }
 
@@ -527,7 +525,7 @@ export default defineComponent({
 .work-toc-link-marker {
   width: 6px;
   height: 6px;
-  border-radius: 999px;
+  border-radius: 1px;
   background: currentColor;
   opacity: 0.3;
 }
@@ -555,7 +553,7 @@ export default defineComponent({
     width: 100%;
     top: 82px;
     padding: 10px;
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
   }
 
   .work-toc-shell-collapsed .work-toc-toggle {
@@ -563,7 +561,7 @@ export default defineComponent({
     align-items: baseline;
     padding: 8px 12px;
     min-height: auto;
-    border-radius: 999px;
+    border-radius: var(--radius-md);
   }
 
   .work-toc-shell-collapsed .work-toc-toggle-state,

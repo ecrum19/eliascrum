@@ -18,8 +18,8 @@ withDefaults(
 <style scoped>
 .entry-card {
   background: var(--surface-elevated);
-  outline: 2px solid var(--surface-outline);
-  border-radius: 14px;
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-lg);
   padding: 16px 20px;
   position: relative;
 }

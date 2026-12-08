@@ -43,7 +43,7 @@ export default defineComponent({
   margin: 0 auto;
   background: var(--surface-elevated);
   border: 1px solid var(--surface-outline);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   padding: 16px 18px;
   display: grid;
   gap: 14px;

@@ -256,7 +256,7 @@ export default defineComponent({
   padding: 22px 24px;
   background: var(--surface-bg);
   border: 1px solid var(--surface-outline);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
 }
 
 .privacy-page__eyebrow {
@@ -352,7 +352,7 @@ export default defineComponent({
   color: var(--page-text) !important;
   border: 1px solid rgba(var(--accent-ink-rgb), 0.28);
   border-left: 3px solid var(--accent-ink);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(var(--accent-ink-rgb), 0.1);
 }
 
@@ -416,7 +416,7 @@ export default defineComponent({
   color: var(--page-text);
   font: inherit;
   border: 1px solid var(--surface-outline);
-  border-radius: 9px;
+  border-radius: var(--radius-md);
   background: transparent;
   cursor: pointer;
   transition: background-color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease,
@@ -487,8 +487,8 @@ export default defineComponent({
   text-align: left;
   background: var(--surface-elevated);
   border: 1px solid var(--surface-outline);
-  border-radius: 8px;
-  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-float);
   opacity: 0;
   pointer-events: none;
   transform: translate(-50%, 4px);

@@ -77,8 +77,8 @@ export default defineComponent({
   color: var(--page-text);
   background: color-mix(in srgb, var(--surface-elevated) 96%, transparent);
   border: 1px solid var(--surface-outline);
-  border-radius: 14px;
-  box-shadow: 0 12px 36px rgba(0, 0, 0, 0.24);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
   backdrop-filter: blur(14px);
   animation: analytics-consent-in 0.2s ease-out;
 }
@@ -90,7 +90,7 @@ export default defineComponent({
   min-width: 156px;
   transform: none;
   padding: 8px 10px 8px 13px;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   gap: 12px;
 }
 
@@ -129,7 +129,7 @@ export default defineComponent({
 .analytics-consent__link {
   min-height: 30px;
   padding: 4px 10px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   text-decoration: none;
   white-space: nowrap;
 }

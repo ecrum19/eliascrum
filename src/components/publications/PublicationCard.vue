@@ -213,7 +213,7 @@ async function copyBibtex() {
 .publication-highlight {
   margin: 10px 0 0;
   padding: 8px 12px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid rgba(var(--accent-ink-rgb), 0.45);
   background: rgba(var(--accent-ink-rgb), 0.08);
   color: var(--text-muted);
@@ -259,7 +259,7 @@ async function copyBibtex() {
 .publication-expand-toggle:focus-visible {
   outline: 1px solid var(--surface-outline);
   outline-offset: 4px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .publication-expanded {
@@ -272,7 +272,7 @@ async function copyBibtex() {
 .publication-expanded-block {
   background: var(--surface-card);
   border: 1px solid var(--surface-outline);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   padding: 8px 10px;
   min-width: 0;
   overflow-x: hidden;
@@ -371,7 +371,7 @@ async function copyBibtex() {
   font-size: var(--font-size-label);
   line-height: 1.4;
   padding: 7px 34px 7px 7px;
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--surface-outline);
   background: rgba(0, 0, 0, 0.18);
 }
@@ -393,7 +393,7 @@ async function copyBibtex() {
   width: 24px;
   height: 24px;
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--page-text);
   font-size: var(--font-size-caption);

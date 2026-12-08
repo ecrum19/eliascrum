@@ -206,7 +206,7 @@ watch(
   margin: 0 auto;
   background: var(--surface-bg);
   border: 1px solid var(--surface-outline);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   padding: 14px 16px;
   display: grid;
   gap: 10px;

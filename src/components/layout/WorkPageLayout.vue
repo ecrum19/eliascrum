@@ -78,7 +78,7 @@ export default defineComponent({
 .work-page-layout {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--work-main-gap, 16px);
   align-items: start;
 }
 

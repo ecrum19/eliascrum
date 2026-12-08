@@ -102,7 +102,7 @@ withDefaults(
 .detail-date {
   margin: 4px 0 0;
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 6px 12px;
   color: var(--page-text);
   font-size: var(--font-size-body);

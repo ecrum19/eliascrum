@@ -45,7 +45,7 @@ defineEmits<{ "update:modelValue": [value: string] }>();
   width: 100%;
   min-width: 0;
   height: 38px;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   border: 1px solid var(--surface-outline);
   background-color: transparent;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='none' stroke='currentColor' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round' d='M1 1l4 4 4-4'/%3E%3C/svg%3E");
