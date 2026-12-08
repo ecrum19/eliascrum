@@ -268,6 +268,8 @@ export default defineComponent({
   align-items: center;
   position: relative;
   min-height: 52px;
+  /* Inset the tabs to roughly where page content starts, instead of the window edge. */
+  padding-inline: clamp(12px, calc(1.5vw + 10px), 40px);
 }
 
 .desktop-nav-links {
