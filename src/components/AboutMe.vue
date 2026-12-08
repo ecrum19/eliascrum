@@ -101,7 +101,7 @@
 
       <div class="home-main">
         <section id="aboutMe" class="home-panel" aria-labelledby="home-about">
-          <h2 id="home-about" class="home-label">About me</h2>
+          <h2 id="home-about" class="home-heading">About me</h2>
           <div id="intro">
             <p>
               I am a researcher and developer working at the intersection of
@@ -134,7 +134,7 @@
         </section>
 
         <section id="recentWork" class="home-panel" aria-labelledby="home-latest">
-          <h2 id="home-latest" class="home-label">Latest highlight</h2>
+          <h2 id="home-latest" class="home-heading">Latest highlight</h2>
           <article v-for="item in recentUpdates" :key="item.id" class="home-latest">
             <p class="home-latest-meta">
               <span>{{ item.type }}</span>
@@ -298,7 +298,7 @@ a {
   padding: 22px 24px 24px;
 }
 
-/* Section labels, in the site's eyebrow style but set in monospace. */
+/* Sidebar labels, in the site's eyebrow style but set in monospace. */
 .home-label {
   margin: 0 0 14px;
   color: var(--link-color);
@@ -308,6 +308,16 @@ a {
   letter-spacing: 0.1em;
   line-height: 1.2;
   text-transform: uppercase;
+}
+
+/* Main-column headings, set like section headings on the other pages. */
+.home-heading {
+  margin: 0 0 16px;
+  color: var(--link-color);
+  font-family: var(--content-heading-font);
+  font-size: var(--content-h2-size);
+  font-weight: 600;
+  line-height: 1.2;
 }
 
 /* Sidebar: a short record of facts, then affiliations, profiles and topics. */
