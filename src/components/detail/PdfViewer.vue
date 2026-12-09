@@ -174,7 +174,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
   border: 1px solid var(--surface-outline);
   background: rgba(148, 163, 184, 0.07);
   color: var(--page-text);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   min-height: 32px;
   display: inline-flex;
   align-items: center;
@@ -202,7 +202,6 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
 .pdf-zoom-reset:hover {
   background: var(--nav-hover-bg);
   border-color: rgba(var(--accent-rgb), 0.45);
-  transform: translateY(-1px);
 }
 
 .pdf-zoom-btn:focus-visible,
@@ -231,7 +230,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--surface-outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: #0f0f0f;
   resize: vertical;
 }
@@ -312,7 +311,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
 
 .pdf-page-btn {
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: var(--toggle-bg);
   color: var(--page-text);
   width: 100%;
@@ -334,8 +333,6 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
 .pdf-page-btn:hover:not(:disabled) {
   background: rgba(var(--accent-rgb), 0.24);
   border-color: rgba(var(--accent-rgb), 0.54);
-  box-shadow: 0 3px 10px rgba(8, 15, 31, 0.28);
-  transform: translateY(-1px);
 }
 
 .pdf-page-btn:focus-visible {
@@ -358,7 +355,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
   gap: 6px;
   padding: 6px 12px;
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: var(--toggle-bg);
   color: var(--page-text);
   font-size: var(--font-size-meta);
@@ -416,7 +413,7 @@ onBeforeUnmount(() => window.removeEventListener("keydown", onKeydown));
   padding: 22px 18px;
   text-align: center;
   border: 1px solid var(--surface-outline);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--surface-card);
 }
 

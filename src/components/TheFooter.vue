@@ -6,7 +6,7 @@
         <a href="https://www.linkedin.com/in/elias-crum-413178142/"><i class="fa fa-linkedin w3-hover-opacity"></i></a>
       </div>
       <div class="footer-meta">
-        <div id="runner">{{ new Date().getFullYear() }} — Elias D. Crum</div>
+        <div id="runner">&copy; {{ new Date().getFullYear() }} — Elias D. Crum</div>
         <router-link class="footer-privacy-link" to="/privacy">Privacy &amp; Analytics</router-link>
       </div>
     </div>

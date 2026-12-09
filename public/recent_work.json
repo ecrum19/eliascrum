@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T10:40:01.639Z",
+  "generatedAt": "2026-12-08T09:00:28.432Z",
   "baseIri": "https://eliascrum.info/",
   "datasetUrl": "https://eliascrum.info/recent_work.json",
   "sparqlGraphUrl": "https://eliascrum.info/recent_work.ttl",
@@ -459,7 +459,7 @@
         "Internal Meeting",
         "Semantic Web",
         "Data Science",
-        "Knowledge Respresentation",
+        "Knowledge Representation",
         "Semantic Web Researchers",
         "Computer Scientists",
         "Medium",

@@ -12,7 +12,6 @@
         :kicker="['Poster', ...poster.venueTags].join(' • ')"
         :title="poster.title"
         :date="dateLabel(poster.date)"
-        :back="back"
         :actions="[{ label: 'Open Poster PDF', href: posterPdfUrl }]"
         :tags="tags"
       />

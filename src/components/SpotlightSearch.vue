@@ -46,6 +46,21 @@
           </button>
         </div>
 
+        <div class="spotlight-examples" role="group" aria-label="Example searches">
+          <span class="spotlight-examples-label">Try</span>
+          <button
+            v-for="example in examples"
+            :key="example.id"
+            type="button"
+            class="spotlight-example"
+            :class="{ active: isActiveExample(example) }"
+            :aria-pressed="isActiveExample(example)"
+            @click="runExample(example)"
+          >
+            {{ example.label }}
+          </button>
+        </div>
+
         <p v-if="!allowSparql" class="spotlight-performance-note">
           Lite mode keeps semantic search offline until Standard mode is selected.
         </p>
@@ -78,7 +93,7 @@
 
           <div v-if="displayResults.length === 0" class="spotlight-empty">
             <span v-if="activeMode === 'keyword'">No matches yet. Try a different keyword.</span>
-            <span v-else>Run a SPARQL query to inspect the RDF graph.</span>
+            <span v-else>Pick an example above, or run your own query over the RDF graph.</span>
           </div>
 
           <button
@@ -106,6 +121,7 @@ import { defineComponent, nextTick, onBeforeUnmount, ref, watch } from "vue";
 import { type PropType } from "vue";
 import { useRouter } from "vue-router";
 import type { SearchMode, SearchResult } from "../utils/siteSearch";
+import { SEARCH_EXAMPLES, type SearchExample } from "../utils/searchExamples";
 
 type SearchApi = typeof import("../utils/siteSearch");
 
@@ -188,6 +204,23 @@ export default defineComponent({
       }
     }
 
+    function isActiveExample(example: SearchExample): boolean {
+      return activeMode.value === "sparql"
+        ? sparqlQuery.value === example.sparql
+        : query.value.trim().toLowerCase() === example.keyword;
+    }
+
+    /** Fills in the example for the current mode: the keyword search runs as it is typed, SPARQL on demand. */
+    async function runExample(example: SearchExample) {
+      if (activeMode.value === "sparql") {
+        sparqlQuery.value = example.sparql;
+        await executeSparqlQuery();
+        return;
+      }
+      query.value = example.keyword;
+      queryInputRef.value?.focus();
+    }
+
     async function openResult(result: SearchResult) {
       if (result.route) {
         await router.push(result.route);
@@ -258,6 +291,9 @@ export default defineComponent({
       displayResults,
       sparqlLoading,
       sparqlNotice,
+      examples: SEARCH_EXAMPLES,
+      isActiveExample,
+      runExample,
       closeOverlay,
       setMode,
       executeSparqlQuery,
@@ -288,10 +324,10 @@ export default defineComponent({
   flex-direction: column;
   gap: 14px;
   padding: 16px 18px;
-  border-radius: 20px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--surface-outline);
   background: color-mix(in srgb, var(--surface-bg) 95%, transparent);
-  box-shadow: 0 28px 64px rgba(0, 0, 0, 0.35);
+  box-shadow: var(--shadow-float);
 }
 
 .spotlight-input-row {
@@ -299,7 +335,7 @@ export default defineComponent({
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 10px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--surface-outline);
   padding: 10px 12px;
   background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
@@ -342,10 +378,51 @@ export default defineComponent({
   display: inline-flex;
   align-self: flex-start;
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 3px;
   gap: 4px;
   background: color-mix(in srgb, var(--surface-bg) 86%, transparent);
+}
+
+.spotlight-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.spotlight-examples-label {
+  margin-right: 2px;
+  color: var(--text-soft);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-caption);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.spotlight-example {
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--page-text);
+  padding: 4px 10px;
+  font-size: var(--font-size-meta);
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.spotlight-example:hover {
+  background: var(--nav-hover-bg);
+}
+
+.spotlight-example.active {
+  border-color: color-mix(in srgb, var(--link-color) 70%, transparent);
+  background: var(--nav-hover-bg);
+}
+
+.spotlight-example:focus-visible {
+  outline: 2px solid color-mix(in srgb, var(--link-color) 70%, transparent);
+  outline-offset: 2px;
 }
 
 .spotlight-performance-note {
@@ -356,7 +433,7 @@ export default defineComponent({
 
 .spotlight-mode-btn {
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: transparent;
   color: var(--page-text);
   padding: 7px 12px;
@@ -370,10 +447,6 @@ export default defineComponent({
   background: var(--nav-hover-bg);
 }
 
-.spotlight-mode-btn:hover {
-  transform: translateY(-1px);
-}
-
 .spotlight-sparql-shell {
   display: grid;
   gap: 10px;
@@ -381,23 +454,24 @@ export default defineComponent({
 
 .spotlight-sparql-query {
   width: 100%;
-  min-height: 120px;
-  max-height: 220px;
+  min-height: 200px;
+  max-height: 340px;
   resize: vertical;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--surface-outline);
   background: color-mix(in srgb, var(--surface-bg) 88%, transparent);
   color: var(--page-text);
   padding: 10px 12px;
-  font-size: var(--font-size-body-sm);
-  line-height: 1.38;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-label);
+  line-height: 1.45;
   outline: none;
 }
 
 .spotlight-run-query {
   justify-self: flex-start;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   background: var(--nav-hover-bg);
   color: var(--page-text);
   padding: 8px 14px;
@@ -437,7 +511,7 @@ export default defineComponent({
   width: 100%;
   text-align: left;
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   padding: 9px 11px;
   background: color-mix(in srgb, var(--surface-bg) 80%, transparent);
   color: var(--page-text);
@@ -449,7 +523,6 @@ export default defineComponent({
 
 .spotlight-result:hover {
   border-color: var(--surface-outline);
-  transform: translateY(-1px);
   background: color-mix(in srgb, var(--surface-bg) 72%, transparent);
 }
 
@@ -518,7 +591,7 @@ export default defineComponent({
 
 kbd {
   background: var(--nav-hover-bg);
-  border-radius: 6px;
+  border-radius: var(--radius-sm);
   padding: 2px 5px;
   font-size: var(--font-size-micro);
 }
@@ -533,7 +606,7 @@ kbd {
   .spotlight-panel {
     width: min(980px, 100%);
     max-height: 84vh;
-    border-radius: 14px;
+    border-radius: var(--radius-lg);
     padding: 12px;
   }
 

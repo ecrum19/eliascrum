@@ -5,6 +5,7 @@ import SpotlightSearch from "../../src/components/SpotlightSearch.vue";
 import WorkToc from "../../src/components/WorkToc.vue";
 import { mountPage } from "../helpers/mountPage";
 import { createMemoryHistory, createRouter } from "vue-router";
+import { SEARCH_EXAMPLES } from "../../src/utils/searchExamples";
 
 beforeEach(() => {
   window.history.replaceState(null, "", "/");
@@ -85,6 +86,29 @@ describe("search interaction", () => {
     expect(wrapper.emitted("close")).toHaveLength(1);
     await wrapper.setProps({ open: false });
     expect(document.body.classList.contains("spotlight-open")).toBe(false);
+  });
+  it("fills in an example search for the current mode", async () => {
+    const { wrapper } = await openSearch();
+    const examples = () => wrapper.findAll(".spotlight-example");
+    expect(examples().map((example) => example.text())).toEqual(
+      SEARCH_EXAMPLES.map((example) => example.label),
+    );
+    await examples()[0].trigger("click");
+    await flushPromises();
+    expect((wrapper.get("input").element as HTMLInputElement).value).toBe(
+      SEARCH_EXAMPLES[0].keyword,
+    );
+    expect(examples()[0].attributes("aria-pressed")).toBe("true");
+    expect(wrapper.findAll(".spotlight-result").length).toBeGreaterThan(0);
+    await wrapper.findAll(".spotlight-mode-btn")[1].trigger("click");
+    await examples()[1].trigger("click");
+    expect((wrapper.get("textarea").element as HTMLTextAreaElement).value).toBe(
+      SEARCH_EXAMPLES[1].sparql,
+    );
+    expect(examples()[1].attributes("aria-pressed")).toBe("true");
+    await vi.waitFor(() => expect(wrapper.find(".spotlight-notice").exists()).toBe(true), {
+      timeout: 10_000,
+    });
   });
   it("guards semantic search in Lite mode and returns to keyword mode when disabled", async () => {
     const { wrapper } = await openSearch(false);

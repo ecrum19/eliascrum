@@ -36,7 +36,7 @@ export default defineComponent({
   gap: 14px;
   padding: 28px;
   border: 1px dashed var(--surface-outline);
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   background: var(--surface-card);
   color: var(--text-muted);
   text-align: center;

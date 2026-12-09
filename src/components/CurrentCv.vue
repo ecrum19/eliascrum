@@ -4,7 +4,8 @@
     :toc-entries='tocEntries'
     toc-title='CV'
     max-width='min(1920px, 97vw)'
-    page-padding='0 16px 140px'
+    page-padding='0 16px 28px'
+    :back="{ to: '/about', label: 'Back to About' }"
   >
     <section id='cv-overview' class='work-section toc-anchor'>
       <header class='cv-header'>
@@ -568,11 +569,10 @@ export default defineComponent({
   max-width: var(--work-content-max);
   background: var(--cv-surface-strong);
   border: 1px solid var(--cv-border-strong);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   padding: 20px;
   display: grid;
   gap: 18px;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.18);
 }
 
 [data-theme='light'] .cv-sections-surface {
@@ -586,11 +586,10 @@ export default defineComponent({
   margin: 0 auto;
   background: var(--cv-surface);
   border: 1px solid var(--cv-border-strong);
-  border-radius: 18px;
+  border-radius: var(--radius-lg);
   padding: 20px 22px;
   display: grid;
   gap: 16px;
-  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.16);
 }
 
 .cv-header-top {
@@ -653,7 +652,7 @@ export default defineComponent({
   align-items: center;
   gap: 8px;
   border: 1px solid var(--cv-border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 8px 12px;
   background: rgba(255, 255, 255, 0.03);
   color: var(--link-color);
@@ -666,7 +665,6 @@ export default defineComponent({
 .cv-contact-link:hover {
   background: var(--nav-hover-bg);
   border-color: rgba(var(--accent-rgb), 0.4);
-  transform: translateY(-1px);
 }
 
 .cv-downloads {
@@ -694,7 +692,7 @@ export default defineComponent({
   gap: 10px;
   padding: 18px;
   border: 1px solid var(--cv-border-strong);
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   background: var(--cv-surface-alt);
   min-width: 0;
 }
@@ -731,7 +729,7 @@ export default defineComponent({
   min-height: 44px;
   padding: 9px 14px;
   border: 1px solid var(--cv-border-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-md);
   background: rgba(var(--accent-rgb), 0.16);
   color: var(--cv-ink);
   font-weight: 600;
@@ -776,7 +774,7 @@ export default defineComponent({
   appearance: none;
   -webkit-appearance: none;
   border: 1px solid var(--cv-border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 4px 11px;
   font-size: var(--font-size-body-sm);
   color: #06453f;
@@ -791,7 +789,7 @@ export default defineComponent({
   appearance: none;
   -webkit-appearance: none;
   border: 1px solid var(--cv-border-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 4px 11px;
   font-size: var(--font-size-body-sm);
   font-weight: 600;
@@ -803,17 +801,12 @@ export default defineComponent({
 }
 
 .cv-focus-clear-btn:hover {
-  transform: translateY(-1px);
   background: rgba(56, 189, 248, 0.2);
 }
 
 .cv-focus-clear-btn:focus-visible {
   outline: none;
   box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.32);
-}
-
-.cv-focus-tag:hover {
-  transform: translateY(-1px);
 }
 
 .cv-focus-tag:focus-visible {
@@ -838,7 +831,7 @@ export default defineComponent({
 .cv-section-card {
   background: var(--cv-surface);
   border: 1px solid var(--cv-border);
-  border-radius: 16px;
+  border-radius: var(--radius-lg);
   padding: 18px;
   display: grid;
   gap: 16px;
@@ -863,7 +856,7 @@ export default defineComponent({
 
 .cv-item {
   padding: 15px 16px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--cv-border);
   border-left: 3px solid rgba(var(--accent-rgb), 0.38);
   background: var(--cv-surface-alt);
@@ -926,7 +919,7 @@ export default defineComponent({
   white-space: nowrap;
   border: 1px solid var(--cv-border-strong);
   background: rgba(255, 255, 255, 0.04);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 4px 10px;
   font-weight: 650;
   font-size: var(--font-size-label);
@@ -978,7 +971,7 @@ export default defineComponent({
   align-items: center;
   gap: 8px;
   border: 1px solid var(--cv-border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 7px 12px;
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--link-color);
@@ -991,7 +984,6 @@ export default defineComponent({
 .cv-artifact-link:hover {
   background: var(--nav-hover-bg);
   border-color: rgba(var(--accent-rgb), 0.4);
-  transform: translateY(-1px);
 }
 
 .cv-award-artifact-stack {
@@ -1010,7 +1002,7 @@ export default defineComponent({
   gap: 14px;
   align-items: start;
   padding: 12px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--cv-border);
   background: var(--cv-surface-alt);
 }
@@ -1058,7 +1050,7 @@ export default defineComponent({
   gap: 14px;
   align-items: start;
   padding: 15px 16px 16px;
-  border-radius: 14px;
+  border-radius: var(--radius-lg);
   border: 1px solid var(--cv-border);
   border-left: 3px solid rgba(var(--accent-rgb), 0.38);
   background: var(--cv-surface-alt);
@@ -1133,7 +1125,7 @@ export default defineComponent({
   align-items: center;
   gap: 8px;
   border: 1px solid var(--cv-border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 7px 12px;
   background: rgba(var(--accent-rgb), 0.08);
   color: var(--link-color);
@@ -1146,7 +1138,6 @@ export default defineComponent({
 .cv-details-award a:hover {
   background: var(--nav-hover-bg);
   border-color: rgba(var(--accent-rgb), 0.4);
-  transform: translateY(-1px);
 }
 
 .cv-award-actions {
@@ -1192,7 +1183,7 @@ export default defineComponent({
 
 @media (max-width: 768px) {
   #cv {
-    padding: 0 10px 132px;
+    padding: 0 10px 28px;
     --work-main-gap: 14px;
   }
 

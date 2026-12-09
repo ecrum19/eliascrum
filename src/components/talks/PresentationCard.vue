@@ -147,7 +147,7 @@ const papers = computed(() =>
 
 .presentation-date {
   border: 1px solid var(--surface-outline);
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 5px 12px;
   font-size: var(--list-date-size);
   font-weight: 750;
@@ -226,7 +226,7 @@ const papers = computed(() =>
 .preview-toggle:focus-visible {
   outline: 1px solid var(--surface-outline);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
 }
 
 .preview-frame {
@@ -235,7 +235,7 @@ const papers = computed(() =>
   aspect-ratio: 16 / 9;
   height: auto;
   border: 1px solid var(--surface-outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--toggle-bg);
 }
 

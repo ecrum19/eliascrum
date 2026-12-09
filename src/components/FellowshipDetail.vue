@@ -4,7 +4,8 @@
     :toc-entries="tocEntries"
     toc-title="Fellowship"
     max-width="min(1780px, 97vw)"
-    page-padding="0 16px 140px"
+    page-padding="0 16px 28px"
+    :back="{ to: '/about', label: 'Back to About' }"
   >
     <section id="fellowship-overview" class="work-section toc-anchor">
       <header class="fellowship-header">
@@ -12,7 +13,6 @@
         <h1>{{ fellowship.title }}</h1>
         <p class="fellowship-summary">{{ fellowship.summary }}</p>
         <div class="fellowship-actions">
-          <router-link to="/about" class="fellowship-action-btn btn-back">Back to About</router-link>
           <a
             :href="projectDescriptionPdfHref"
             target="_blank"
@@ -118,8 +118,8 @@ export default defineComponent({
 .fellowship-header,
 .fellowship-panel {
   background: var(--surface-elevated);
-  outline: 2px solid var(--surface-outline);
-  border-radius: 14px;
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-lg);
   padding: 16px 20px;
   display: grid;
   gap: 10px;
@@ -251,7 +251,7 @@ export default defineComponent({
 
 @media (max-width: 780px) {
   #fellowship-detail {
-    padding: 0 10px 118px;
+    padding: 0 10px 28px;
   }
 
   .fellowship-header,

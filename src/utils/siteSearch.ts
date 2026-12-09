@@ -476,13 +476,17 @@ function mapBindingsToSearchResult(binding: unknown, index: number): SearchResul
     };
   });
 
-  const firstPair = keyValuePairs[0];
-  const title = firstPair
-    ? `${firstPair.variableLabel}: ${firstPair.value}`
-    : `SPARQL Result ${index + 1}`;
+  // A ?title or ?name binding reads best as the heading; Comunica does not keep the SELECT order.
+  const headingPair = keyValuePairs.find((pair) => ["title", "name"].includes(pair.variableLabel));
+  const firstPair = headingPair ?? keyValuePairs[0];
+  const title = headingPair
+    ? headingPair.value
+    : firstPair
+      ? `${firstPair.variableLabel}: ${firstPair.value}`
+      : `SPARQL Result ${index + 1}`;
 
   const snippet = keyValuePairs
-    .slice(1)
+    .filter((pair) => pair !== firstPair)
     .map((pair) => `${pair.variableLabel}: ${pair.value}`)
     .join(" • ");
 

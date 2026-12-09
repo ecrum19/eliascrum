@@ -22,7 +22,7 @@ withDefaults(
     to?: RouteLocationRaw;
     href?: string;
     shape?: "card" | "pill";
-    intent?: "detail" | "back" | "external" | "pdf";
+    intent?: "detail" | "external" | "pdf";
   }>(),
   { href: "", shape: "card", intent: "external" },
 );
@@ -36,7 +36,7 @@ withDefaults(
   color: var(--page-text);
   border: 1px solid var(--surface-outline);
   background: rgba(148, 163, 184, 0.07);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   padding: 8px 14px;
   font-weight: 600;
   font-size: var(--font-size-body);
@@ -53,8 +53,6 @@ withDefaults(
 .action-link-card:hover {
   background: var(--nav-hover-bg);
   border-color: rgba(var(--accent-rgb), 0.45);
-  box-shadow: 0 4px 12px rgba(8, 15, 31, 0.12);
-  transform: translateY(-1px);
 }
 
 .action-link-card:focus-visible {
@@ -75,7 +73,7 @@ withDefaults(
   color: var(--page-text);
   border: 1px solid var(--surface-outline);
   background: transparent;
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 6px 12px;
   font-weight: 600;
   font-size: var(--font-size-body);

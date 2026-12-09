@@ -155,14 +155,6 @@
         >HOME</router-link
       >
     </div>
-
-  <!-- Name and Picture header -->
-  <div v-if="showIdentityHeader">
-    <header>
-      <img class="identity-photo" src="./assets/headshot.jpeg" alt="personal picture" />
-      <h1>Elias D. Crum</h1>
-    </header>
-  </div>
 </div>
 </template>
 
@@ -213,11 +205,9 @@ export default defineComponent({
       const activeMode = this.effectivePerformanceMode === "lite" ? "Lite" : "Standard";
       return `Performance: ${this.performanceMode} (${activeMode} active). Click to change.`;
     },
-    showIdentityHeader(): boolean {
-      return this.$route.path === "/about" || this.$route.path === "/";
-    },
+    // The home page shows the name in its own masthead, so the bar leaves out the logo there.
     showCompactBrand(): boolean {
-      return !this.showIdentityHeader;
+      return !(this.$route.path === "/about" || this.$route.path === "/");
     },
     headerLogoSrc(): string {
       return resolvePublicAssetPath(
@@ -257,14 +247,6 @@ export default defineComponent({
 </script>
 
 <style scoped>
-header {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-bottom: 6px;
-}
-
 #headerBar {
   background: var(--header-bg);
   color: var(--page-text);
@@ -286,6 +268,8 @@ header {
   align-items: center;
   position: relative;
   min-height: 52px;
+  /* Inset the tabs to roughly where page content starts, instead of the window edge. */
+  padding-inline: clamp(12px, calc(1.5vw + 10px), 40px);
 }
 
 .desktop-nav-links {
@@ -356,23 +340,6 @@ header {
 .nav-link.router-link-active {
   opacity: 1 !important;
   background: var(--nav-hover-bg);
-}
-
-header h1 {
-  font-family: var(--font-family-display);
-  color: var(--page-text);
-  font-size: var(--site-title-size);
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  margin: 0;
-}
-
-.identity-photo {
-  width: 75px; /* Adjust size as needed */
-  height: 100px; /* Maintain aspect ratio */
-  border-radius: 50%; /* Make the image round */
-  border: 2px solid var(--surface-outline); /* Add a subtle border */
-  margin-right: 20px;
 }
 
 .theme-toggle,
@@ -473,15 +440,6 @@ header h1 {
 @media (max-width: 768px) {
   #myNavbar {
     min-height: 50px;
-  }
-
-  header h1 {
-    font-size: clamp(1.8rem, 8vw, 2.6rem);
-  }
-
-  .identity-photo {
-    width: 60px;
-    height: 80px;
   }
 }
 </style>

@@ -37,7 +37,7 @@ defineProps<{
   border: 1px solid var(--tag-border, var(--surface-outline));
   background: var(--tag-bg, transparent);
   color: var(--tag-text, var(--page-text));
-  border-radius: 999px;
+  border-radius: var(--radius-md);
   padding: 3px 10px;
   font-size: var(--list-tag-size);
   appearance: none;
@@ -59,7 +59,7 @@ defineProps<{
   bottom: calc(100% + 8px);
   transform: translate(-50%, 4px);
   border: 1px solid var(--tag-tooltip-border);
-  border-radius: 7px;
+  border-radius: var(--radius-sm);
   padding: 3px 7px;
   background: var(--tag-tooltip-bg);
   color: var(--tag-tooltip-text);
@@ -77,7 +77,6 @@ defineProps<{
 }
 
 .entry-tag:hover {
-  transform: translateY(-1px);
   z-index: 1000;
 }
 

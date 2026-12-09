@@ -12,7 +12,6 @@
         :kicker="['Talk', ...talk.venueTags].join(' • ')"
         :title="talk.title"
         :date="dateLabel(talk.date)"
-        :back="back"
         :actions="actions"
         :tags="tags"
       />
@@ -162,7 +161,7 @@ const tocEntries = computed(() =>
 <style scoped>
 .slide-embed {
   border: 1px solid var(--surface-outline);
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   overflow: hidden;
   background: #0f0f0f;
 }

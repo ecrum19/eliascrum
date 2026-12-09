@@ -1,246 +1,167 @@
 <template>
-  <div
-    id="introduction"
-    class="w3-content w3-margin-top"
-    style="max-width: min(1640px, 97vw)"
-  >
-    <div id="entry" class="w3-row-padding">
-      <!-- Left Column -->
-      <div class="w3-third">
-        <div id="genInfo" class="w3-card-4">
-          <div class="w3-container">
-            <div class="home-contact-list">
-              <p class="home-contact-row">
-                <a
-                  class="home-contact-link"
-                  href="https://research.ugent.be/web/person/elias-david-crum-0/en"
-                >
-                  <i
-                    class="home-contact-icon fa fa-briefcase fa-fw w3-xlarge w3-text-white w3-hover-opacity"
-                  ></i>
-                  <span>Ph.D. Candidate</span>
-                </a>
-              </p>
-              <p class="home-contact-row">
-                <a class="home-contact-link" href="https://www.google.com/maps/place/Ghent">
-                  <i
-                    class="home-contact-icon fa fa-map-marker fa-fw w3-xlarge w3-text-white w3-hover-opacity"
-                  ></i>
-                  <span>Ghent, BE</span>
-                </a>
-              </p>
-              <p class="home-contact-row">
-                <a class="home-contact-link" href="mailto:elias.crum@ugent.be">
-                  <i
-                    class="home-contact-icon fa fa-envelope fa-fw w3-xlarge w3-text-white w3-hover-opacity"
-                  ></i>
-                  <span>elias.crum@ugent.be</span>
-                </a>
-              </p>
-              <p class="home-contact-row">
-                <router-link class="home-contact-link" to="/about/cv">
-                  <i
-                    class="home-contact-icon fa fa-address-card fa-fw w3-xlarge w3-text-white w3-hover-opacity"
-                  ></i>
-                  <span>Curriculum Vitae</span>
-                </router-link>
-              </p>
-            </div>
-            <hr />
-
-            <p class="w3-large">
-              <b
-                ><i
-                  class="fa fa-globe fa-fw w3-xlarge w3-margin-right w3-text-white"
-                ></i
-                >Affiliations</b
-              >
-            </p>
-            <ul id="orgs">
-              <li>
-                <a href="https://www.fwo.be/en/about-fwo/">
-                  <img
-                    src="./assets/Logo_(FWO).png"
-                    alt="Research Foundation - Flanders (FWO)"
-                  />
-                </a>
-              </li>
-              <li>
-                <a href="https://www.ugent.be/en"
-                  ><img class="ugent-logo" src="./assets/logo_UGent_white.png" alt="Ghent University"
-                /></a>
-              </li>
-              <li>
-                <a href="https://knows.idlab.ugent.be/"
-                  ><img
-                    src="./assets/KNoWS_logo.png"
-                    alt="KNowledge on the Web Scale (KNoWS)"
-                /></a>
-              </li>
-              <li>
-                <a href="https://vito.be/en"
-                  ><img src="./assets/vito-logo_white_blue_background_1.png" alt="VITO NV"
-                /></a>
-              </li>
-            </ul>
-
-            <hr />
-
-            <section class="home-sidebar-section">
-              <div class="home-sidebar-section-head">
-                <p class="w3-large home-sidebar-section-title">
-                  <b
-                    ><i
-                      class="fa fa-book fa-fw w3-xlarge w3-margin-right w3-text-white"
-                    ></i
-                    >Research Profiles</b
-                  >
-                </p>
-              </div>
-              <div class="home-profile-links">
-                <a
-                  v-for="profile in publicationProfileLinks"
-                  :key="profile.id"
-                  class="home-profile-link"
-                  :class="`home-profile-link-${profile.variant}`"
-                  :href="profile.url"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  :aria-label="profile.label"
-                  :title="profile.label"
-                >
-                  <img class="home-profile-icon" :src="profile.iconUrl" alt="" />
-                </a>
-              </div>
-            </section>
-
-            <hr />
-
-            <section class="home-sidebar-section">
-              <div class="home-sidebar-section-head">
-                <p class="w3-large home-sidebar-section-title">
-                  <b
-                    ><i
-                      class="fa fa-graduation-cap fa-fw w3-xlarge w3-margin-right w3-text-white"
-                    ></i
-                    >Research Topics</b
-                  >
-                </p>
-                <p class="home-sidebar-section-copy">
-                  Browse the site by recurring research themes across publications and talks.
-                </p>
-              </div>
-              <div id="keywords" class="home-topic-tags">
-                <component
-                  v-for="topic in researchTopicLinks"
-                  :key="topic.label"
-                  :is="topic.external ? 'a' : 'router-link'"
-                  class="home-topic-tag"
-                  :class="[
-                    `home-topic-tag-${topic.variant}`,
-                    topic.external ? 'home-topic-tag-external' : 'home-topic-tag-internal',
-                  ]"
-                  :data-destination="topic.destination"
-                  :to="topic.external ? undefined : topic.to"
-                  :href="topic.external ? topic.href : undefined"
-                  :target="topic.external ? '_blank' : undefined"
-                  :rel="topic.external ? 'noopener noreferrer' : undefined"
-                >
-                  {{ topic.label }}
-                </component>
-              </div>
-            </section>
-
-          </div>
-        </div>
-        <br />
-
-        <!-- End Left Column -->
+  <div id="introduction" class="home">
+    <header class="home-masthead">
+      <img class="home-portrait" src="./assets/headshot.jpeg" alt="personal picture" />
+      <div class="home-identity">
+        <h1 class="home-name">Elias D. Crum</h1>
+        <p class="home-tagline">Personal genomics · Semantic Web · Decentralized data</p>
       </div>
+    </header>
+    <!-- A coordinate ruler, as in a genome browser track or a code editor margin. -->
+    <div class="home-rule" aria-hidden="true"></div>
 
-      <!-- Right Column -->
-      <div class="w3-twothird">
-        <div id="recentWork" class="w3-container w3-card">
-          <div id="recentWorkHeader">
-            <div class="recentWorkTitleBlock">
-              <span class="recentWorkEyebrow">Latest Highlight</span>
-            </div>
+    <div id="entry" class="home-grid">
+      <aside id="genInfo" class="home-panel home-sidebar" aria-label="Profile">
+        <dl class="home-facts">
+          <div class="home-fact">
+            <dt>Role</dt>
+            <dd>
+              <a href="https://research.ugent.be/web/person/elias-david-crum-0/en">Ph.D. Candidate</a>
+            </dd>
           </div>
-          <p class="recentWorkIntro">
-            Most recent publication, talk, or release surfaced directly from the site data.
-          </p>
-          <div
-            class="recentWorkItem"
-            v-for="item in recentUpdates"
-            :key="item.id"
-          >
-            <div class="recentWorkMeta">
-              <span class="recentWorkType">{{ item.type }}</span>
-              <span class="recentWorkDate">{{ item.dateLabel }}</span>
-            </div>
-            <h3 class="recentWorkHeading">{{ item.title }}</h3>
-            <p class="recentWorkSummary">{{ item.summary }}</p>
+          <div class="home-fact">
+            <dt>Based in</dt>
+            <dd><a href="https://www.google.com/maps/place/Ghent">Ghent, BE</a></dd>
+          </div>
+          <div class="home-fact">
+            <dt>Email</dt>
+            <dd><a href="mailto:elias.crum@ugent.be">elias.crum@ugent.be</a></dd>
+          </div>
+          <div class="home-fact">
+            <dt>CV</dt>
+            <dd><router-link to="/about/cv">Curriculum Vitae</router-link></dd>
+          </div>
+        </dl>
+
+        <section class="home-sidebar-section" aria-labelledby="home-affiliations">
+          <h2 id="home-affiliations" class="home-label">Affiliations</h2>
+          <ul id="orgs" class="home-orgs">
+            <li>
+              <a href="https://www.fwo.be/en/about-fwo/">
+                <img src="./assets/Logo_(FWO).png" alt="Research Foundation - Flanders (FWO)" />
+              </a>
+            </li>
+            <li>
+              <a href="https://www.ugent.be/en">
+                <img class="ugent-logo" src="./assets/logo_UGent_white.png" alt="Ghent University" />
+              </a>
+            </li>
+            <li>
+              <a href="https://knows.idlab.ugent.be/">
+                <img src="./assets/KNoWS_logo.png" alt="KNowledge on the Web Scale (KNoWS)" />
+              </a>
+            </li>
+            <li>
+              <a href="https://vito.be/en">
+                <img src="./assets/vito-logo_white_blue_background_1.png" alt="VITO NV" />
+              </a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="home-sidebar-section" aria-labelledby="home-profiles">
+          <h2 id="home-profiles" class="home-label">Research profiles</h2>
+          <div class="home-profile-links">
             <a
-              class="recentWorkLink"
-              :href="item.link"
+              v-for="profile in publicationProfileLinks"
+              :key="profile.id"
+              class="home-profile-link"
+              :href="profile.url"
               target="_blank"
               rel="noopener noreferrer"
+              :aria-label="profile.label"
+              :title="profile.label"
             >
-              {{ item.linkLabel }}
+              <img class="home-profile-icon" :src="profile.iconUrl" alt="" />
             </a>
           </div>
-          <div v-if="recentUpdates.length === 0" class="recentWorkItem">
-            <h3 class="recentWorkHeading">No Recent Work Yet</h3>
-            <p class="recentWorkSummary">
-              Add publication, talk, or blog entries with a valid ISO date to populate this section.
+        </section>
+
+        <section class="home-sidebar-section" aria-labelledby="home-topics">
+          <h2 id="home-topics" class="home-label">Research topics</h2>
+          <p class="home-sidebar-copy">
+            Recurring themes across my
+            <span class="home-topic-key" data-destination="Publications">publications</span>,
+            <span class="home-topic-key" data-destination="Talks">talks</span>, and
+            <span class="home-topic-key" data-destination="Software">software</span>.
+          </p>
+          <div id="keywords" class="home-topic-tags">
+            <router-link
+              v-for="topic in researchTopicLinks"
+              :key="topic.label"
+              class="home-topic-tag"
+              :data-destination="topic.destination"
+              :to="topic.to"
+            >
+              {{ topic.label }}
+            </router-link>
+          </div>
+        </section>
+      </aside>
+
+      <div class="home-main">
+        <section id="aboutMe" class="home-panel" aria-labelledby="home-about">
+          <h2 id="home-about" class="home-heading">About me</h2>
+          <div id="intro">
+            <p>
+              I am a researcher and developer working at the intersection of
+              <strong>genomics, healthcare, and Web technologies</strong>. My ambition is to work
+              towards enabling personalized medicine from the technical side, specifically through
+              making genomic data more interoperable, integratable, and sharable while respecting
+              individual privacy and existing technological constraints.
+            </p>
+            <p>
+              I am a third-year PhD candidate in the
+              <a href="https://knows.idlab.ugent.be/">KNoWS group</a>
+              of IDLab at Ghent University and the Digital Precision Biosystems group at
+              <a href="https://vito.be/en/healthy-living-environment">VITO</a>, supported by a
+              <a
+                href="https://www.fwo.be/en/support-programmes/all-calls/phd/phd-fellowship-strategic-basic-research/"
+                >Strategic Basic Research PhD Fellowship</a
+              >
+              from the Research Foundation – Flanders (FWO).
+            </p>
+            <p>
+              If you come across anything you think I may find interesting please don't hesitate to
+              reach out! (p.s. I find lots of things interesting 🙂)
             </p>
           </div>
-        </div>
-        <div id="aboutMe" class="w3-container w3-card">
-          <h2 class="w3-panel" id="recentWorkTitle">About Me</h2>
-          <div class="w3-container" id="intro-container">
-            <div id="intro">
-              <p>
-                I am a 3rd year PhD candidate in the
-                <a href="https://knows.idlab.ugent.be/"><u>KNoWS group</u></a>
-                of IDLab at Ghent University and the Digital Precision Biosystems
-                group of
-                <a href="https://vito.be/en/healthy-living-environment"
-                  ><u>VITO NV</u></a
-                >.
-              </p>
-              <p>
-                I am funded through the
-                <a href="https://www.fwo.be/en/support-programmes/all-calls/phd/phd-fellowship-strategic-basic-research/">
-                  <u>PhD fellowship - strategic basic research</u>
-                </a>
-                from the Research Foundation - Flanders (FWO).
-              </p>
-              <p>
-                My PhD, PErsoNal Genome QUery IN health care and clinical practice
-                (<i>PENGQUIN</i>), is investigating the integration of
-                cutting-edge decentralized storage and semantic web technologies
-                to innovate in the field of personal genomic data storage and
-                usage. Specifically, I am interested in the topics of genomic data
-                knowledge graph generation, data linking, ontology definition,
-                data privacy policy enforcement, federated SPARQL querying, and
-                scalable decentralized data storage approaches.
-              </p>
-              <p>
-                More generally, I am passionate about building things that improve
-                the world around me, especially in the realms of genomics and
-                healthcare.
-              </p>
-              <div class="about-links-row">
-                <router-link class="about-detail-btn btn-detail" :to="fellowshipDetailPath">
-                  Fellowship Details
-                </router-link>
-              </div>
-            </div>
+          <div class="about-links-row">
+            <a class="about-detail-btn btn-external" :href="emailHref">Email me</a>
+            <a
+              class="about-detail-btn btn-external"
+              :href="linkedInHref"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Message me on LinkedIn</a
+            >
+            <router-link class="about-detail-btn btn-detail" :to="fellowshipDetailPath">
+              Fellowship Details
+            </router-link>
           </div>
-        </div>
+        </section>
+
+        <section id="recentWork" class="home-panel" aria-labelledby="home-latest">
+          <h2 id="home-latest" class="home-heading">Latest highlight</h2>
+          <article v-for="item in recentUpdates" :key="item.id" class="home-latest">
+            <p class="home-latest-meta">
+              <span>{{ item.type }}</span>
+              <span>{{ item.dateLabel }}</span>
+            </p>
+            <h3 class="home-latest-title">{{ item.title }}</h3>
+            <p class="home-latest-summary">{{ item.summary }}</p>
+            <a class="home-latest-link" :href="item.link" target="_blank" rel="noopener noreferrer">
+              {{ item.linkLabel }}
+            </a>
+          </article>
+          <article v-if="recentUpdates.length === 0" class="home-latest">
+            <h3 class="home-latest-title">No Recent Work Yet</h3>
+            <p class="home-latest-summary">
+              Add publication, talk, or blog entries with a valid ISO date to populate this section.
+            </p>
+          </article>
+        </section>
       </div>
-      <!-- End Right Column -->
     </div>
   </div>
 </template>
@@ -250,17 +171,33 @@ import { defineComponent } from "vue";
 import { getRecentHomepageUpdates, type HomepageUpdate } from "../data/homepageUpdates";
 import { researchProfileLinks, type ExternalProfileLink } from "../content/profiles";
 import { getFellowshipDetailPath } from "../data/fellowshipData";
+import { cvProfile } from "../data/cvData";
 
 interface ResearchTopicLink {
   label: string;
-  destination: string;
-  variant: "publication" | "talk";
-  external?: boolean;
-  href?: string;
-  to?: {
-    path: string;
-    query?: Record<string, string>;
-  };
+  destination: TopicDestination;
+  to: { path: string; query: Record<string, string> };
+}
+
+type TopicDestination = "Publications" | "Talks" | "Software";
+
+/** Each topic opens the listing it is most tied to; the software ones recur across several projects. */
+const RESEARCH_TOPICS: [label: string, destination: TopicDestination][] = [
+  ["Clinical Genomics", "Publications"],
+  ["Semantic Web", "Publications"],
+  ["Data Privacy", "Publications"],
+  ["Bioinformatics", "Publications"],
+  ["Knowledge Representation", "Publications"],
+  ["Semantic Querying", "Talks"],
+  ["Solid", "Talks"],
+  ["Data Science", "Talks"],
+  ["Ontology Engineering", "Software"],
+  ["Federated Querying", "Software"],
+];
+
+/** The contact links come from the CV, so they stay in step with it. */
+function contactHref(label: string): string {
+  return cvProfile.contacts.find((contact) => contact.label === label)?.href ?? "";
 }
 
 export default defineComponent({
@@ -272,432 +209,253 @@ export default defineComponent({
     recentUpdates(): HomepageUpdate[] {
       return getRecentHomepageUpdates(1);
     },
+    /** Opens the visitor's mail app with a new message, subject filled in. */
+    emailHref(): string {
+      return `${contactHref("Email")}?subject=${encodeURIComponent("Hello from eliascrum.info")}`;
+    },
+    /** LinkedIn has no public link that opens a message, so this opens the profile with its Message button. */
+    linkedInHref(): string {
+      return contactHref("LinkedIn");
+    },
     fellowshipDetailPath(): string {
       return getFellowshipDetailPath();
     },
     researchTopicLinks(): ResearchTopicLink[] {
-      return [
-        {
-          label: "Clinical Genomics",
-          destination: "Publications",
-          variant: "publication",
-          to: { path: "/publications", query: { tag: "topic", value: "Clinical Genomics" } },
-        },
-        {
-          label: "Semantic Web",
-          destination: "Publications",
-          variant: "publication",
-          to: { path: "/publications", query: { tag: "topic", value: "Semantic Web" } },
-        },
-        {
-          label: "Semantic Querying",
-          destination: "Talks",
-          variant: "talk",
-          to: { path: "/talks", query: { tag: "topic", value: "Semantic Querying" } },
-        },
-        {
-          label: "Solid",
-          destination: "Talks",
-          variant: "talk",
-          to: { path: "/talks", query: { tag: "topic", value: "Solid" } },
-        },
-        {
-          label: "Data Privacy",
-          destination: "Publications",
-          variant: "publication",
-          to: { path: "/publications", query: { tag: "topic", value: "Data Privacy" } },
-        },
-        {
-          label: "Bioinformatics",
-          destination: "Publications",
-          variant: "publication",
-          to: { path: "/publications", query: { tag: "topic", value: "Bioinformatics" } },
-        },
-        {
-          label: "Knowledge Representation",
-          destination: "Publications",
-          variant: "publication",
-          to: { path: "/publications", query: { tag: "topic", value: "Knowledge Representation" } },
-        },
-        {
-          label: "Data Science",
-          destination: "Talks",
-          variant: "talk",
-          to: { path: "/talks", query: { tag: "topic", value: "Data Science" } },
-        },
-      ];
+      return RESEARCH_TOPICS.map(([label, destination]) => ({
+        label,
+        destination,
+        to: { path: `/${destination.toLowerCase()}`, query: { tag: "topic", value: label } },
+      }));
     },
   },
 });
 </script>
 
 <style>
-#introduction {
-  font-size: var(--font-size-subtitle);
-  padding: 0 10px 128px;
-}
-
-#aboutMe {
-  background: var(--surface-bg);
-  border: 1px solid var(--surface-outline);
-  border-radius: 18px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  overflow: hidden;
-  padding: 18px 22px 22px;
-}
-
-#recentWork {
-  background: var(--surface-bg);
-  border: 1px solid var(--surface-outline);
-  border-radius: 18px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  overflow: hidden;
-  margin-bottom: 16px;
-  padding: 18px 22px 22px;
-}
-
-#recentWorkHeader {
-  display: flex;
-  align-items: flex-start;
-  justify-content: flex-start;
-  gap: 16px;
-  margin: 0 0 2px;
-  text-align: left;
-}
-
-.recentWorkTitleBlock {
-  display: grid;
-  gap: 3px;
-  min-width: 0;
-  justify-items: start;
-  text-align: left;
-}
-
-.recentWorkEyebrow {
-  color: rgba(var(--accent-ink-rgb), 0.92);
-  font-size: var(--font-size-meta);
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  line-height: 1.1;
-}
-
-.recentWorkCount {
-  border: 1px solid rgba(var(--accent-rgb), 0.34);
-  border-radius: 999px;
-  background: rgba(var(--accent-rgb), 0.08);
+.home {
+  max-width: min(1640px, 97vw);
+  margin: 0 auto;
+  padding: 18px 10px 28px;
   color: var(--page-text);
-  padding: 6px 12px;
-  font-size: var(--font-size-meta);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.recentWorkIntro {
-  margin: 0 0 14px;
-  max-width: 62ch;
-  color: var(--text-soft);
-  opacity: 1;
-  font-size: var(--font-size-body);
-  line-height: 1.45;
-  text-align: left;
-}
-
-.recentWorkItem {
-  position: relative;
-  background: var(--surface-card);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-left: 4px solid rgba(255, 255, 255, 0.18);
-  border-radius: 14px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
-  padding: 16px 18px 18px;
-  margin-bottom: 0;
-  overflow: hidden;
-}
-
-[data-theme="light"] .recentWorkItem {
-  background: linear-gradient(180deg, rgba(var(--accent-secondary-rgb), 0.6), rgba(var(--accent-rgb), 0.18));
-  border-color: rgba(16, 36, 59, 0.1);
-  border-left-color: rgba(var(--accent-ink-rgb), 0.46);
-  box-shadow: 0 12px 24px rgba(16, 36, 59, 0.08);
-}
-
-.recentWorkItem::after {
-  content: "";
-  position: absolute;
-  top: -30%;
-  right: -8%;
-  width: 180px;
-  height: 180px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.16), rgba(var(--accent-rgb), 0));
-  pointer-events: none;
-}
-
-[data-theme="dark"] .recentWorkItem::after {
-  display: none;
-}
-
-.recentWorkMeta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 12px;
-  position: relative;
-  z-index: 1;
-}
-
-.recentWorkType,
-.recentWorkDate {
-  font-size: var(--font-size-meta);
-  border: 1px solid var(--surface-outline);
-  border-radius: 999px;
-  padding: 5px 12px;
-  background: rgba(255, 255, 255, 0.04);
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.recentWorkHeading {
-  margin: 0;
-  color: var(--page-text);
-  font-family: var(--content-heading-font);
-  font-size: clamp(1.7rem, 2.4vw, 2.25rem);
-  line-height: 1.14;
-  letter-spacing: -0.02em;
-  max-width: 34ch;
-  position: relative;
-  z-index: 1;
-}
-
-.recentWorkSummary {
-  margin: 14px 0 0;
-  max-width: 60ch;
-  line-height: 1.58;
-  font-size: var(--font-size-body-lg);
-  position: relative;
-  z-index: 1;
-}
-
-.recentWorkLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 16px;
-  border: 1px solid rgba(var(--accent-rgb), 0.34);
-  border-radius: 999px;
-  padding: 8px 14px;
-  background: rgba(var(--accent-rgb), 0.08);
-  font-weight: 700;
-  font-size: var(--font-size-body);
-  position: relative;
-  z-index: 1;
-  transition: background-color 0.18s ease, transform 0.16s ease, border-color 0.18s ease;
-}
-
-.recentWorkLink::after {
-  content: "→";
-  font-size: 1em;
-}
-
-.recentWorkLink:hover {
-  transform: translateY(-1px);
-  background: rgba(var(--accent-rgb), 0.14);
-  border-color: rgba(var(--accent-rgb), 0.46);
-}
-
-@media (max-width: 768px) {
-  #recentWorkHeader {
-    align-items: flex-start;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .recentWorkItem {
-    padding: 14px;
-  }
-
-  .recentWorkHeading {
-    max-width: none;
-  }
-
-  .recentWorkSummary {
-    max-width: none;
-  }
-
-  .recentWorkLink {
-    width: 100%;
-    justify-content: center;
-  }
-}
-
-#entry {
-  color: var(--page-text);
-  background: transparent;
 }
 
 a {
   text-decoration: none;
 }
 
-#entry a {
+.home a {
   color: var(--link-color);
 }
 
-#genInfo {
-  background: var(--surface-bg);
-  border: 1px solid var(--surface-outline);
-  border-radius: 18px;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
-  overflow: hidden;
-  padding-top: 0;
-  font-size: var(--font-size-body-xl);
+/* Masthead: portrait, name, and a one-line summary of the research. */
+.home-masthead {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 2px;
 }
 
-#genInfo .w3-container {
+.home-portrait {
+  flex: 0 0 auto;
+  width: 84px;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-lg);
+}
+
+.home-identity {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.home-name {
+  margin: 0;
+  font-family: var(--font-family-display);
+  font-size: var(--site-title-size);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+}
+
+.home-tagline {
+  margin: 0;
+  color: var(--text-soft);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-meta);
+  letter-spacing: 0.02em;
+}
+
+/* A short accent stroke, a small gap, then a hairline that fades out toward the right. */
+.home-rule {
+  height: 1px;
+  margin: 20px 0 22px;
+  background: linear-gradient(
+    90deg,
+    var(--link-color) 0 48px,
+    transparent 48px 56px,
+    var(--surface-outline) 56px 60%,
+    transparent
+  );
+}
+
+.home-grid {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.home-main {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.home-panel {
+  background: var(--surface-bg);
+  border: 1px solid var(--surface-outline);
+  border-radius: var(--radius-lg);
   padding: 22px 24px 24px;
 }
 
-#genInfo .home-contact-list {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 2px;
+/* Sidebar labels, in the site's eyebrow style but set in monospace. */
+.home-label {
+  margin: 0 0 14px;
+  color: var(--link-color);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
 }
 
-#genInfo .home-contact-row {
-  margin: 0;
-}
-
-#genInfo .home-contact-link {
-  display: grid;
-  grid-template-columns: 44px minmax(0, 1fr);
-  align-items: center;
-  column-gap: 20px;
-  min-height: 48px;
-  width: 100%;
-}
-
-#genInfo .home-contact-icon {
-  justify-self: center;
-  margin-right: 0 !important;
-}
-
-#genInfo i.w3-text-white {
-  color: var(--page-text) !important;
-}
-
-#genInfo hr {
-  margin: 22px 0;
-  border: 0;
-  border-top: 1px solid var(--surface-outline);
-  opacity: 1;
-}
-
-#genInfo p {
-  font-size: var(--font-size-body-xl);
-  line-height: 1.45;
-  margin: 0 0 12px;
-}
-
-#genInfo p.w3-large {
-  font-size: var(--font-size-section-title) !important;
-}
-
-#about {
-  background: transparent;
-  color: var(--page-text);
-  margin: 0;
+/* Main-column headings, set like section headings on the other pages. */
+.home-heading {
+  margin: 0 0 16px;
+  color: var(--link-color);
   font-family: var(--content-heading-font);
-  font-size: var(--content-h1-size);
+  font-size: var(--content-h2-size);
   font-weight: 600;
+  line-height: 1.2;
 }
 
-#intro {
-  font-size: var(--font-size-prose-l);
-  font-family: var(--font-family-base);
-  text-align: justify;
-  background: transparent;
-  color: var(--page-text);
-  max-width: auto;
-  line-height: 1.72;
+/* Sidebar: a short record of facts, then affiliations, profiles and topics. */
+.home-sidebar {
+  display: grid;
+  gap: 22px;
 }
 
-#intro p {
+.home-facts {
+  display: grid;
   margin: 0;
 }
 
-#intro p:last-child {
-  margin-bottom: 0;
-}
-
-.about-links-row {
-  margin-top: 16px;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-.about-detail-btn {
-  padding: 7px 14px;
-}
-
-#intro-container {
-  margin-bottom: 0;
-  padding: 12px 0 0;
-}
-
-#keywords {
-  margin-left: 0;
-}
-
-.home-sidebar-section {
+.home-fact {
   display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
   gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--surface-outline);
+}
+
+.home-fact:first-child {
+  padding-top: 0;
+}
+
+.home-fact dt {
+  color: var(--text-soft);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-caption);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.home-fact dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--font-size-body-lg);
+}
+
+.home-sidebar-section + .home-sidebar-section {
+  padding-top: 20px;
+  border-top: 1px solid var(--surface-outline);
+}
+
+.home-sidebar-copy {
+  margin: -4px 0 12px;
+  color: var(--text-soft);
+  font-size: var(--font-size-body-sm);
+  line-height: 1.45;
+}
+
+/* Affiliation logos in a 2 × 2 grid divided by hairlines. */
+.home-orgs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.home-orgs li {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 78px;
+  padding: 12px;
+}
+
+.home-orgs li:nth-child(odd) {
+  border-right: 1px solid var(--surface-outline);
+}
+
+.home-orgs li:nth-child(-n + 2) {
+  border-bottom: 1px solid var(--surface-outline);
+}
+
+.home-orgs img {
+  display: block;
+  width: 96px;
+  max-height: 48px;
+  object-fit: contain;
+}
+
+[data-theme="light"] .ugent-logo {
+  filter: brightness(0) saturate(100%) invert(21%) sepia(74%) saturate(1841%)
+    hue-rotate(192deg) brightness(96%) contrast(91%);
 }
 
 .home-profile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .home-profile-link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 46px;
-  height: 46px;
-  border-radius: 999px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--surface-outline);
-  background: transparent;
-  transition: transform 0.18s ease, background-color 0.18s ease;
+  border-radius: var(--radius-md);
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
 .home-profile-link:hover {
-  transform: translateY(-1px);
   background: var(--nav-hover-bg);
-}
-
-.home-profile-link-scholar {
-  box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.35);
-}
-
-.home-profile-link-semantic {
-  box-shadow: inset 0 0 0 1px rgba(var(--accent-secondary-rgb), 0.35);
-}
-
-.home-profile-link-orcid {
-  box-shadow: inset 0 0 0 1px rgba(166, 206, 57, 0.46);
-}
-
-.home-profile-link-research-portal {
-  box-shadow: inset 0 0 0 1px rgba(59, 130, 246, 0.34);
+  border-color: color-mix(in srgb, var(--link-color) 60%, transparent);
 }
 
 .home-profile-icon {
-  width: 24px;
-  height: 24px;
   display: block;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
   filter: grayscale(1) brightness(0) contrast(1.05);
 }
@@ -706,194 +464,211 @@ a {
   filter: grayscale(1) brightness(0) invert(1) contrast(1.05);
 }
 
-.home-sidebar-section-head {
-  display: grid;
-  gap: 6px;
-}
-
-.home-sidebar-section-title {
-  margin: 0;
-}
-
-.home-sidebar-section-copy {
-  margin: 0;
-  color: var(--text-soft);
-  font-size: var(--font-size-body);
-  line-height: 1.45;
-}
-
 .home-topic-tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 0;
+  gap: 6px;
   position: relative;
   z-index: 1;
-  isolation: isolate;
+}
+
+/* One colour per listing a topic opens; the same colours mark the words in the copy above. */
+.home [data-destination="Publications"] {
+  --topic-rgb: 20, 184, 166;
+  --topic-ink: #5eead4;
+}
+
+.home [data-destination="Talks"] {
+  --topic-rgb: 168, 85, 247;
+  --topic-ink: #c4b5fd;
+}
+
+.home [data-destination="Software"] {
+  --topic-rgb: 245, 158, 11;
+  --topic-ink: #fcd34d;
+}
+
+[data-theme="light"] .home [data-destination="Publications"] {
+  --topic-ink: #0f766e;
+}
+
+[data-theme="light"] .home [data-destination="Talks"] {
+  --topic-ink: #7e22ce;
+}
+
+[data-theme="light"] .home [data-destination="Software"] {
+  --topic-ink: #854d0e;
+}
+
+.home-topic-key {
+  color: var(--topic-ink);
+  font-weight: 500;
 }
 
 .home-topic-tag {
-  --tag-tooltip-bg: rgba(100, 116, 139, 0.96);
-  --tag-tooltip-border: rgba(100, 116, 139, 0.98);
-  --tag-tooltip-text: #f8fafc;
-
+  position: relative;
   display: inline-flex;
   align-items: center;
-  border: 1px solid var(--surface-outline);
-  border-radius: 999px;
-  padding: 4px 11px;
+  padding: 3px 9px;
+  border: 1px solid rgba(var(--topic-rgb), 0.5);
+  border-radius: var(--radius-sm);
+  background: rgba(var(--topic-rgb), 0.14);
+  color: var(--topic-ink) !important;
   font-size: var(--font-size-body-sm);
-  color: var(--page-text) !important;
-  text-decoration: none;
-  line-height: 1.2;
-  position: relative;
-  cursor: pointer;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+  line-height: 1.25;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
 }
 
-.home-topic-tag-internal {
-  border-radius: 999px;
+.home-topic-tag:hover {
+  z-index: 2;
+  border-color: rgba(var(--topic-rgb), 0.85);
+  background: rgba(var(--topic-rgb), 0.26);
 }
 
-.home-topic-tag-external {
-  border-radius: 10px;
-  border-color: var(--surface-outline);
-  background: transparent;
-}
-
-.home-topic-tag-external:hover {
-  border-color: rgba(196, 181, 253, 0.86);
-  background: rgba(167, 139, 250, 0.16);
-}
-
+/* Names the listing a topic opens, above the tag on hover or keyboard focus. */
 .home-topic-tag::after {
   content: attr(data-destination);
   position: absolute;
   left: 50%;
-  bottom: calc(100% + 8px);
-  transform: translate(-50%, 4px);
-  border: 1px solid var(--tag-tooltip-border);
-  border-radius: 7px;
-  padding: 3px 7px;
-  background: var(--tag-tooltip-bg);
-  color: var(--tag-tooltip-text);
-  box-shadow: 0 8px 18px rgba(8, 15, 31, 0.24);
+  bottom: calc(100% + 6px);
+  transform: translateX(-50%);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  background: rgba(var(--topic-rgb), 0.96);
+  color: #0b0b0c;
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-micro);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.16s ease, transform 0.16s ease;
-  z-index: 10;
-}
-
-.home-topic-tag:hover {
-  transform: translateY(-1px);
-  z-index: 1000;
+  transition: opacity 0.16s ease;
 }
 
 .home-topic-tag:hover::after,
 .home-topic-tag:focus-visible::after {
   opacity: 1;
-  transform: translate(-50%, 0);
 }
 
 .home-topic-tag:focus-visible {
-  outline: none;
-  box-shadow: 0 0 0 2px rgba(var(--accent-rgb), 0.35);
+  outline: 2px solid rgba(var(--topic-rgb), 0.7);
+  outline-offset: 2px;
 }
 
-.home-topic-tag-publication {
-  background: rgba(20, 184, 166, 0.16);
-  border-color: rgba(20, 184, 166, 0.44);
-  color: #06453f !important;
-  --tag-tooltip-bg: rgba(20, 184, 166, 0.96);
-  --tag-tooltip-border: rgba(13, 148, 136, 0.96);
-  --tag-tooltip-text: #042320;
+/* About */
+#intro {
+  font-size: var(--font-size-body-xl);
+  line-height: 1.65;
 }
 
-.home-topic-tag-talk {
-  background: rgba(20, 184, 166, 0.16);
-  border-color: rgba(20, 184, 166, 0.44);
-  color: #06453f !important;
-  --tag-tooltip-bg: rgba(20, 184, 166, 0.96);
-  --tag-tooltip-border: rgba(13, 148, 136, 0.96);
-  --tag-tooltip-text: #042320;
+#intro p {
+  margin: 0 0 1em;
 }
 
-[data-theme="dark"] .home-topic-tag-publication {
-  background: rgba(20, 184, 166, 0.26);
-  border-color: rgba(20, 184, 166, 0.58);
-  color: #d2fff4 !important;
-  --tag-tooltip-bg: rgba(20, 184, 166, 0.98);
-  --tag-tooltip-border: rgba(20, 184, 166, 0.98);
-  --tag-tooltip-text: #021413;
+#intro p:last-child {
+  margin-bottom: 0;
 }
 
-[data-theme="dark"] .home-topic-tag-talk {
-  background: rgba(20, 184, 166, 0.26);
-  border-color: rgba(20, 184, 166, 0.58);
-  color: #d2fff4 !important;
-  --tag-tooltip-bg: rgba(20, 184, 166, 0.98);
-  --tag-tooltip-border: rgba(20, 184, 166, 0.98);
-  --tag-tooltip-text: #021413;
+#intro a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
 }
 
-#orgs {
-  list-style: none;
-  padding: 0;
+.about-links-row {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
 }
-#orgs li {
-  flex: 0 0 48%;
-  margin-bottom: 10px;
+
+.about-detail-btn {
+  padding: 7px 14px;
+}
+
+/* Latest highlight: one entry, marked by the same accent line as the active contents link. */
+.home-latest {
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid color-mix(in srgb, var(--link-color) 75%, transparent);
+}
+
+.home-latest-meta {
   display: flex;
-  justify-content: center;
-}
-#orgs li img {
-  width: 100px;
-  height: auto;
-}
-
-.ugent-logo {
-  filter: none;
-}
-
-[data-theme="light"] .ugent-logo {
-  filter: brightness(0) saturate(100%) invert(21%) sepia(74%) saturate(1841%)
-    hue-rotate(192deg) brightness(96%) contrast(91%);
+  flex-wrap: wrap;
+  gap: 0 14px;
+  margin: 0 0 8px;
+  color: var(--text-soft);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-caption);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-div.school {
-  background: var(--surface-bg);
-  position: flex;
-  top: 0px;
-  left: 550px;
-  opacity: 0.8;
-  outline: 2px solid var(--surface-outline);
-  width: 40%;
-  padding: 2%;
+.home-latest-meta span {
+  font-family: inherit;
+}
+
+.home-latest-title {
+  margin: 0;
+  font-family: var(--content-heading-font);
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+.home-latest-summary {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+  font-size: var(--font-size-body-lg);
+  line-height: 1.6;
+}
+
+.home-latest-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-weight: 600;
+}
+
+.home-latest-link::after {
+  content: " →";
+}
+
+.home-latest-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+@media (max-width: 900px) {
+  .home-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* On one column, lead with the introduction rather than the long sidebar. */
+  .home-main {
+    order: -1;
+  }
 }
 
 @media (max-width: 768px) {
-  #introduction {
-    padding: 0 8px 118px;
+  .home {
+    padding: 10px 8px 28px;
   }
 
-  #genInfo .home-contact-link {
-    grid-template-columns: 40px minmax(0, 1fr);
-    column-gap: 16px;
-    min-height: 44px;
+  .home-masthead {
+    gap: 16px;
   }
 
-  #genInfo,
-  #recentWork,
-  #aboutMe {
-    border-radius: 16px;
+  .home-portrait {
+    width: 60px;
+  }
+
+  .home-name {
+    font-size: clamp(1.8rem, 8vw, 2.6rem);
+  }
+
+  .home-panel {
+    padding: 18px;
   }
 }
 </style>

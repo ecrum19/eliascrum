@@ -1,6 +1,10 @@
 <template>
   <section class="work-page-shell w3-content w3-margin-top" :style="shellStyle">
-    <div class="work-page-layout">
+    <div
+      class="work-page-layout"
+      :class="{ 'work-page-layout-back-row': back && showToc }"
+    >
+      <back-link v-if="back" class="work-page-back" :fallback="back.to" :fallback-label="back.label" />
       <work-toc
         v-if="showToc"
         :entries="tocEntries"
@@ -18,7 +22,9 @@
 
 <script lang="ts">
 import { defineComponent, type PropType } from "vue";
+import type { RouteLocationRaw } from "vue-router";
 import WorkToc, { type TocEntry } from "../WorkToc.vue";
+import BackLink from "../ui/BackLink.vue";
 
 /**
  * Shared shell for pages using the recurring "left TOC + right content" pattern.
@@ -27,9 +33,15 @@ import WorkToc, { type TocEntry } from "../WorkToc.vue";
 export default defineComponent({
   name: "WorkPageLayout",
   components: {
+    BackLink,
     WorkToc,
   },
   props: {
+    /** Pages a visitor goes into get a back link; `to` is where it leads when there is no previous page. */
+    back: {
+      type: Object as PropType<{ to: RouteLocationRaw; label: string } | null>,
+      default: null,
+    },
     tocEntries: {
       type: Array as PropType<TocEntry[]>,
       default: () => [],
@@ -48,7 +60,7 @@ export default defineComponent({
     },
     pagePadding: {
       type: String,
-      default: "0 12px 118px",
+      default: "0 12px 28px",
     },
     tocTopOffset: {
       type: Number,
@@ -78,7 +90,7 @@ export default defineComponent({
 .work-page-layout {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--work-main-gap, 16px);
   align-items: start;
 }
 
@@ -86,6 +98,30 @@ export default defineComponent({
   min-width: 0;
   display: grid;
   gap: var(--work-main-gap, 16px);
+}
+
+/* Sits just above the first panel, closer to it than the panels are to each other. */
+.work-page-back {
+  justify-self: start;
+  margin: 0 0 -6px;
+}
+
+/* Beside the contents rail, the back link takes a row of its own so the rail starts level with the first panel. */
+@media (min-width: 1081px) {
+  .work-page-layout-back-row > .work-page-back {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .work-page-layout-back-row > .work-toc-shell {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .work-page-layout-back-row > .work-page-main {
+    grid-column: 2;
+    grid-row: 2;
+  }
 }
 
 @media (max-width: 1080px) {
