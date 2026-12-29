@@ -1,10 +1,10 @@
 <template>
-  <section class="utilities-page w3-content">
-    <back-link fallback="/software" fallback-label="Back to Software" />
+  <section class="utilities-page">
     <div class="utilities-bar">
-      <content-heading :level="1">Utilities</content-heading>
+      <back-link fallback="/software" fallback-label="Back to Software" />
+      <h1 class="utilities-title">Utilities</h1>
       <a class="utilities-external" :href="toolUrl" target="_blank" rel="noopener noreferrer">
-        Open in new tab <span aria-hidden="true">↗</span>
+        Open<span class="utilities-external-detail"> in new tab</span> <span aria-hidden="true">↗</span>
       </a>
     </div>
     <iframe
@@ -22,7 +22,6 @@ import { computed, inject, ref, useTemplateRef, watch, type Ref } from "vue";
 import { useRoute } from "vue-router";
 import { UTILITIES_URL } from "../content/software";
 import BackLink from "./ui/BackLink.vue";
-import ContentHeading from "./ui/ContentHeading.vue";
 
 /**
  * The utilities are a site of their own with their own tool tabs, so this page only frames them, in
@@ -46,22 +45,65 @@ function sendTheme() {
 watch(siteTheme, sendTheme);
 </script>
 
-<style scoped>
-.utilities-page {
-  max-width: min(1280px, 97vw);
-  padding: 0 16px 28px;
+<style>
+/* The tools fill the window below the header and scroll there, so the page around them must not. */
+html:has(.utilities-page) {
+  overflow: hidden;
+  scrollbar-gutter: auto;
 }
 
-.utilities-bar {
+html:has(.utilities-page) .app-shell {
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+}
+
+html:has(.utilities-page) .app-main {
   display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin-bottom: 12px;
+  flex: 1 1 0;
+  min-height: 0;
+  padding-top: var(--header-height);
+}
+
+html:has(.utilities-page) #myFooter {
+  display: none;
+}
+</style>
+
+<style scoped>
+.utilities-page {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The sides line up with the tools' own page width. */
+.utilities-bar {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 42px;
+  white-space: nowrap;
+  padding: 0 max(16px, calc((100% - 1200px) / 2));
+  background: var(--header-bg);
+  border-bottom: 1px solid var(--surface-outline);
+}
+
+.utilities-bar .back-link {
+  justify-self: start;
+  margin: 0;
+}
+
+.utilities-title {
+  margin: 0;
+  font-size: var(--font-size-body);
+  font-weight: 600;
 }
 
 .utilities-external {
+  justify-self: end;
   color: var(--text-soft);
   font-size: var(--font-size-meta);
   text-decoration: none;
@@ -73,15 +115,12 @@ watch(siteTheme, sendTheme);
   text-decoration: underline;
 }
 
-/* Fills the window below the header, so the QR preview inside can stay in view while its settings scroll. */
 .utilities-frame {
   display: block;
+  flex: 1;
   width: 100%;
-  height: calc(100vh - 206px);
-  height: calc(100dvh - 206px);
-  min-height: 520px;
-  border: 1px solid var(--surface-outline);
-  border-radius: var(--radius-lg);
+  min-height: 0;
+  border: 0;
   /* The framed site's page colors, so it does not flash while loading. */
   background: #191614;
 }
@@ -90,9 +129,21 @@ watch(siteTheme, sendTheme);
   background: #faf6ef;
 }
 
-@media (max-width: 768px) {
-  .utilities-page {
-    padding: 0 8px 20px;
+/* Room for the two links only; the rest stays for screen readers. */
+@media (max-width: 520px) {
+  .utilities-bar {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+
+  .utilities-title,
+  .utilities-external-detail {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 </style>
