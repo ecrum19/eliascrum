@@ -101,6 +101,14 @@ export async function fetchLatestRelease(owner, repo, etag = null) {
   };
 }
 
+/** The software entries hosted on GitHub, each with its repository. */
+export function softwareRepositories({ catalogModule }) {
+  return catalogModule.softwareCatalog.entries.flatMap((software) => {
+    const repo = parseGitHubRepo(software.links?.repository);
+    return repo ? [{ id: software.id, repo }] : [];
+  });
+}
+
 function safeUrl(value) {
   if (!value || typeof value !== "string") {
     return null;
@@ -213,12 +221,12 @@ ${body}
 }
 
 async function main() {
-  const [{ softwareModule, softwareReleasesModule }, cacheData] = await Promise.all([
+  const [content, cacheData] = await Promise.all([
     loadSiteContent(),
     readJsonIfExists(cachePath),
   ]);
 
-  const existingMap = softwareReleasesModule.softwareReleasesBySoftwareId ?? {};
+  const existingMap = content.softwareReleasesModule.softwareReleasesBySoftwareId ?? {};
   const releasesBySoftwareId = { ...existingMap };
   const now = Date.now();
   const nextCache = {
@@ -227,28 +235,23 @@ async function main() {
   const repoResultByKey = {};
   let refreshCount = 0;
 
-  for (const software of softwareModule.softwareCatalog.entries) {
-    const repo = parseGitHubRepo(software.links?.repository);
-    if (!repo) {
-      continue;
-    }
-
+  for (const { id, repo } of softwareRepositories(content)) {
     if (repoResultByKey[repo.key] !== undefined) {
-      releasesBySoftwareId[software.id] = repoResultByKey[repo.key];
+      releasesBySoftwareId[id] = repoResultByKey[repo.key];
       continue;
     }
 
     const cacheEntry = nextCache.repos[repo.key] ?? null;
     if (cacheEntry?.fetchedAt && now - cacheEntry.fetchedAt < CACHE_MAX_AGE_MS) {
       const cachedRelease = cacheEntry.release ?? null;
-      releasesBySoftwareId[software.id] = cachedRelease;
+      releasesBySoftwareId[id] = cachedRelease;
       repoResultByKey[repo.key] = cachedRelease;
       continue;
     }
 
     if (refreshCount >= MAX_REFRESH_PER_RUN) {
-      const staleRelease = cacheEntry?.release ?? releasesBySoftwareId[software.id] ?? null;
-      releasesBySoftwareId[software.id] = staleRelease;
+      const staleRelease = cacheEntry?.release ?? releasesBySoftwareId[id] ?? null;
+      releasesBySoftwareId[id] = staleRelease;
       repoResultByKey[repo.key] = staleRelease;
       continue;
     }
@@ -259,7 +262,7 @@ async function main() {
 
       if (result.status === "ok") {
         const fetchedRelease = result.release ?? null;
-        releasesBySoftwareId[software.id] = fetchedRelease;
+        releasesBySoftwareId[id] = fetchedRelease;
         repoResultByKey[repo.key] = fetchedRelease;
         nextCache.repos[repo.key] = {
           fetchedAt: now,
@@ -270,8 +273,8 @@ async function main() {
       }
 
       if (result.status === "not-modified") {
-        const unchangedRelease = cacheEntry?.release ?? releasesBySoftwareId[software.id] ?? null;
-        releasesBySoftwareId[software.id] = unchangedRelease;
+        const unchangedRelease = cacheEntry?.release ?? releasesBySoftwareId[id] ?? null;
+        releasesBySoftwareId[id] = unchangedRelease;
         repoResultByKey[repo.key] = unchangedRelease;
         nextCache.repos[repo.key] = {
           fetchedAt: now,
@@ -283,7 +286,7 @@ async function main() {
 
       if (result.status === "missing") {
         const fallbackRelease = await fetchFallbackRelease(repo.owner, repo.repo);
-        releasesBySoftwareId[software.id] = fallbackRelease ?? null;
+        releasesBySoftwareId[id] = fallbackRelease ?? null;
         repoResultByKey[repo.key] = fallbackRelease ?? null;
         nextCache.repos[repo.key] = {
           fetchedAt: now,
@@ -293,11 +296,11 @@ async function main() {
         continue;
       }
 
-      releasesBySoftwareId[software.id] = releasesBySoftwareId[software.id] ?? null;
-      repoResultByKey[repo.key] = releasesBySoftwareId[software.id];
+      releasesBySoftwareId[id] = releasesBySoftwareId[id] ?? null;
+      repoResultByKey[repo.key] = releasesBySoftwareId[id];
     } catch {
-      releasesBySoftwareId[software.id] = releasesBySoftwareId[software.id] ?? null;
-      repoResultByKey[repo.key] = releasesBySoftwareId[software.id];
+      releasesBySoftwareId[id] = releasesBySoftwareId[id] ?? null;
+      repoResultByKey[repo.key] = releasesBySoftwareId[id];
     }
   }
 

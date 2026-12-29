@@ -7,6 +7,7 @@ import {
   parseGitHubRepo,
   normalizeIsoDate,
   fetchLatestRelease,
+  softwareRepositories,
 } from "../../scripts/update-software-releases.mjs";
 import {
   normalizeTitle,
@@ -55,6 +56,12 @@ describe("release snapshots", () => {
       expect(parseGitHubRepo(value)).toBeNull();
     expect(normalizeIsoDate("2026-10-09")).toBe("2026-10-09T00:00:00.000Z");
     expect(normalizeIsoDate("invalid")).toBeNull();
+  });
+  it("finds the repositories of the real software entries", () => {
+    expect(softwareRepositories(content)).toContainEqual({
+      id: "vcf-rdfizer",
+      repo: { owner: "ecrum19", repo: "VCF-RDFizer", key: "ecrum19/VCF-RDFizer" },
+    });
   });
   it("preserves cache semantics and distinguishes missing releases from failed requests", async () => {
     for (const [status, result] of [
