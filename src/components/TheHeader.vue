@@ -5,7 +5,7 @@
     <div class="w3-bar" id="myNavbar">
       <button
         id="dropdown"
-        class="w3-bar-item w3-button w3-hover-black w3-hide-medium w3-hide-large w3-right"
+        class="menu-bar-button w3-bar-item w3-button w3-hover-black w3-right"
         type="button"
         @click="toggleMenu"
         title="Toggle Navigation Menu"
@@ -13,14 +13,14 @@
         <i class="fa fa-bars"></i>
       </button>
       <button
-        class="w3-bar-item w3-button w3-hover-black w3-hide-medium w3-hide-large w3-right"
+        class="menu-bar-button w3-bar-item w3-button w3-hover-black w3-right"
         type="button"
         @click="openSearch"
         aria-label="Open search"
       >
         <i class="fa fa-search"></i>
       </button>
-      <div class="desktop-nav-links w3-hide-small">
+      <div class="desktop-nav-links">
         <router-link
           to="/about"
           class="nav-link w3-bar-item w3-button w3-hover-black w3-opacity w3-hover-opacity-off"
@@ -55,7 +55,7 @@
       >
         <img class="header-logo" :src="headerLogoSrc" alt="EDC logo" />
       </router-link>
-      <div class="desktop-right-controls w3-hide-small">
+      <div class="desktop-right-controls">
         <button
           type="button"
           class="w3-bar-item w3-button w3-hover-black w3-hover-opacity-off search-trigger"
@@ -105,10 +105,10 @@
       </div>
     </div>
 
-    <!-- Navbar on small screens -->
+    <!-- Navbar when the tabs do not fit -->
     <div
       id="navDemo"
-      class="w3-bar-block w3-black w3-hide-large w3-hide-medium mobile-nav"
+      class="w3-bar-block w3-black mobile-nav"
       :class="{ 'w3-show': mobileMenuOpen }"
     >
       <router-link to="/about" class="w3-bar-item w3-button" @click="closeMenu"
@@ -313,6 +313,7 @@ export default defineComponent({
 #myNavbar :is(a, button) {
   min-height: 38px;
   font-size: var(--font-size-body-sm);
+  white-space: nowrap;
 }
 
 #navDemo {
@@ -417,13 +418,10 @@ export default defineComponent({
   outline-offset: -2px;
 }
 
+/* Below this the centered logo would sit on top of the tabs. */
 @media (max-width: 1220px) {
   .header-brand {
-    max-width: min(12vw, 130px);
-  }
-
-  .header-logo {
-    height: 26px;
+    display: none;
   }
 
   .performance-toggle-label {
@@ -431,8 +429,17 @@ export default defineComponent({
   }
 }
 
-@media (max-width: 980px) {
-  .header-brand {
+/* The tabs and controls need about 920px at the Large text size; below that, use the menu button. */
+@media (min-width: 941px) {
+  #myNavbar .menu-bar-button,
+  .mobile-nav.w3-show {
+    display: none !important;
+  }
+}
+
+@media (max-width: 940px) {
+  #myNavbar .desktop-nav-links,
+  #myNavbar .desktop-right-controls {
     display: none;
   }
 }
