@@ -44,7 +44,7 @@
 </template>
 
 <script lang="ts">
-import { defineAsyncComponent, defineComponent } from "vue";
+import { computed, defineAsyncComponent, defineComponent } from "vue";
 import TheHeader from './components/TheHeader.vue';
 import TheFooter from './components/TheFooter.vue';
 import AnalyticsConsentBanner from './components/AnalyticsConsentBanner.vue';
@@ -82,6 +82,10 @@ export default defineComponent({
     TheFooter,
     AnalyticsConsentBanner,
     SpotlightSearch,
+  },
+  provide() {
+    // For pages that need the theme in script; styles use [data-theme].
+    return { siteTheme: computed(() => this.theme) };
   },
   data(): {
     theme: ThemeMode;

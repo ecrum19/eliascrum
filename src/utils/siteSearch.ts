@@ -229,6 +229,18 @@ export function buildSearchDocuments(softwareSource: SoftwareRecord[] = software
     });
   });
 
+  documents.push({
+    id: "page:utilities",
+    type: "Software",
+    title: "Utilities",
+    subtitle: "Software • Browser tools",
+    snippet: "Free browser tools: QR codes, a PDF and image shrinker, and a word counter.",
+    route: "/software/utilities",
+    searchableText:
+      "Utilities Eli's Utilities browser tools QR code generator file shrinker compress PDF image word counter character count",
+    boost: 6,
+  });
+
   cvSections.forEach((cvSection) => {
     cvSection.items.forEach((cvItem, itemIndex) => {
       const flattenedDetails = (cvItem.details || [])

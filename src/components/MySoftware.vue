@@ -65,6 +65,13 @@
         <header class="work-section-header">
           <content-heading>{{ section.title }}</content-heading>
           <p>{{ section.description }}</p>
+          <action-link
+            v-if="section.id === 'utilities'"
+            class="utilities-link"
+            to="/software/utilities"
+            intent="detail"
+            >Use the utilities</action-link
+          >
         </header>
         <div class="software-list">
           <software-card
@@ -108,6 +115,7 @@ import WorkSectionBlock from "./layout/WorkSectionBlock.vue";
 import ContentHeading from "./ui/ContentHeading.vue";
 import FilterPanel from "./ui/FilterPanel.vue";
 import FilterSelect from "./ui/FilterSelect.vue";
+import ActionLink from "./ui/ActionLink.vue";
 import EntryCard from "./ui/EntryCard.vue";
 import SoftwareCard from "./software/SoftwareCard.vue";
 
@@ -229,6 +237,10 @@ watch(
   color: var(--text-muted);
   opacity: 1;
   font-size: var(--font-size-body);
+}
+
+.utilities-link {
+  margin-top: 12px;
 }
 
 .software-list {

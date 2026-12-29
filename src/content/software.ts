@@ -1,5 +1,8 @@
 import type { ContentSection, SoftwareRecord } from "./types";
 
+/** The utilities site framed by /software/utilities. A hash such as #word-counter opens one tool. */
+export const UTILITIES_URL = "https://ecrum19.github.io/elis-utilities/";
+
 // Author software here. See ADDING_CONTENT.md for the required core and optional fields.
 export const softwareSectionDefinitions: ContentSection[] = [
   {
@@ -135,8 +138,8 @@ export const softwareEntries: SoftwareRecord[] = [
     purpose: "Research Communication",
     description: "A utility project for quickly creating QR codes for links and references in research-facing assets such as conference posters, presentation slides, and supporting documentation.",
     links: {
-      repository: "https://github.com/ecrum19/qr-code-generator",
-      website: "https://ecrum19.github.io/qr-code-generator/",
+      repository: "https://github.com/ecrum19/elis-utilities",
+      website: `${UTILITIES_URL}#qr`,
     },
   },
   {
