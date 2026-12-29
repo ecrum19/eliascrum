@@ -20,6 +20,7 @@ export const STATIC_ROUTES = [
   "/privacy",
   "/publications",
   "/software",
+  "/software/utilities",
   "/talks",
   "/work",
 ];

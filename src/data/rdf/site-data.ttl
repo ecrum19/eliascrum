@@ -761,7 +761,7 @@
 <https://eliascrum.info/id/cv-section/volunteer-experience> rdf:type ec:CvSection .
 <https://eliascrum.info/id/cv-section/volunteer-experience> schema:name "Volunteer Experience" .
 <https://eliascrum.info/id/dataset/website> dcterms:description "RDF/Turtle projection of the TypeScript data modules under src/data." .
-<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-08T09:00:28.779Z"^^xsd:dateTime .
+<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-29T16:10:00.891Z"^^xsd:dateTime .
 <https://eliascrum.info/id/dataset/website> ec:hasCvProfile <https://eliascrum.info/id/cv-profile/elias-crum> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/google-scholar> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/orcid> .
@@ -2458,15 +2458,15 @@
 <https://eliascrum.info/id/software/qr-code-generator> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/web-application-cd89eee7> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:latestRelease <https://eliascrum.info/id/software-release/qr-code-generator> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:purpose "Research Communication" .
-<https://eliascrum.info/id/software/qr-code-generator> ec:repositoryUrl <https://github.com/ecrum19/qr-code-generator> .
+<https://eliascrum.info/id/software/qr-code-generator> ec:repositoryUrl <https://github.com/ecrum19/elis-utilities> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:softwareType "Utility Tool" .
 <https://eliascrum.info/id/software/qr-code-generator> ec:summary "Lightweight generator for producing QR codes that can be reused in posters, slides, and project materials." .
-<https://eliascrum.info/id/software/qr-code-generator> ec:webUrl <https://ecrum19.github.io/qr-code-generator/> .
+<https://eliascrum.info/id/software/qr-code-generator> ec:webUrl <https://ecrum19.github.io/elis-utilities/#qr> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:year "2026" .
 <https://eliascrum.info/id/software/qr-code-generator> rdf:type ec:Software .
-<https://eliascrum.info/id/software/qr-code-generator> schema:codeRepository <https://github.com/ecrum19/qr-code-generator> .
+<https://eliascrum.info/id/software/qr-code-generator> schema:codeRepository <https://github.com/ecrum19/elis-utilities> .
 <https://eliascrum.info/id/software/qr-code-generator> schema:name "Custom-Styled QR Code Generator" .
-<https://eliascrum.info/id/software/qr-code-generator> schema:url <https://ecrum19.github.io/qr-code-generator/> .
+<https://eliascrum.info/id/software/qr-code-generator> schema:url <https://ecrum19.github.io/elis-utilities/#qr> .
 <https://eliascrum.info/id/software/solid-cockpit> dcterms:identifier "solid-cockpit" .
 <https://eliascrum.info/id/software/solid-cockpit> dcterms:isPartOf <https://eliascrum.info/id/software-section/platforms-applications> .
 <https://eliascrum.info/id/software/solid-cockpit> ec:description "Solid Cockpit is a browser-based interface for managing Solid Pod data, editing permissions, handling notifications, and executing SPARQL queries. It also supports materializing query results for reuse." .

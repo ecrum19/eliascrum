@@ -29,6 +29,9 @@ describe("site discovery", () => {
     expect(getDefaultSearchResults(4)).toHaveLength(4);
     expect(getDefaultSearchResults().length).toBeGreaterThan(0);
   });
+  it("finds the utilities page by the name of a tool", () => {
+    expect(searchByKeyword("word counter")[0]).toMatchObject({ route: "/software/utilities" });
+  });
   it("requests a query before loading RDF or Comunica", async () => {
     expect(await runSparqlSearch("   ")).toMatchObject({
       results: [],

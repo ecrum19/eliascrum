@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-08T09:00:28.432Z",
+  "generatedAt": "2026-12-29T16:09:07.363Z",
   "baseIri": "https://eliascrum.info/",
   "datasetUrl": "https://eliascrum.info/recent_work.json",
   "sparqlGraphUrl": "https://eliascrum.info/recent_work.ttl",
@@ -237,7 +237,7 @@
       "dateIso": "2026-01-01",
       "summary": "Lightweight generator for producing QR codes that can be reused in posters, slides, and project materials.",
       "url": "https://eliascrum.info/software/qr-code-generator",
-      "sourceUrl": "https://github.com/ecrum19/qr-code-generator",
+      "sourceUrl": "https://github.com/ecrum19/elis-utilities",
       "itemUrl": "https://eliascrum.info/software/qr-code-generator",
       "latestRelease": {
         "tagName": null,

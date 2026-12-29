@@ -15,6 +15,7 @@ const routes = [
   "/work",
   "/publications",
   "/software",
+  "/software/utilities",
   "/blogs",
   "/talks",
   "/about/cv",

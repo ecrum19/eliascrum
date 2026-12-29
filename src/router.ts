@@ -73,6 +73,11 @@ const router = createRouter({
       component: () => import("./components/MySoftware.vue"),
     },
     {
+      name: "Utilities",
+      path: "/software/utilities",
+      component: () => import("./components/MyUtilities.vue"),
+    },
+    {
       name: "Software Detail",
       path: "/software/:slug",
       component: () => import("./components/SoftwareDetail.vue"),
