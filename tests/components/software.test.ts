@@ -19,6 +19,11 @@ describe("Utilities page", () => {
     const { wrapper, router } = await mountPage(MyUtilities, "/software/utilities#word-counter");
     const frameUrl = () => wrapper.get("iframe").attributes("src");
     expect(frameUrl()).toBe(`${UTILITIES_URL}?embed&theme=dark#word-counter`);
+    expect(wrapper.get("h1").text()).toBe("Utilities");
+    expect(wrapper.get(".utilities-external").text()).toBe("Open in new tab ↗");
+    expect(wrapper.get(".utilities-external").attributes("href")).toBe(
+      `${UTILITIES_URL}#word-counter`,
+    );
     await router.push("/software/utilities");
     expect(frameUrl()).toBe(`${UTILITIES_URL}?embed&theme=dark`);
   });
