@@ -238,7 +238,8 @@ export function buildSearchDocuments(softwareSource: SoftwareRecord[] = software
     route: "/software/utilities",
     searchableText:
       "Utilities Eli's Utilities browser tools QR code generator file shrinker compress PDF image word counter character count",
-    boost: 6,
+    // Above the software entry that describes the same tools.
+    boost: 7,
   });
 
   cvSections.forEach((cvSection) => {

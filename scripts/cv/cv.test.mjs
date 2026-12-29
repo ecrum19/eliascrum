@@ -122,8 +122,8 @@ test('scoped copy, printed URLs, software replacement, and award descriptions ar
     'Double Major: Bioinformatics & Biology', 'VCF-Core Vocabulary']) assert.ok(text.includes(normalized(phrase)), phrase);
   assert.ok(!pages[0].includes('10.1371/journal.pone.0283930'), 'Remove the research-entry publication line');
   assert.ok(!text.includes(normalized('Real-World SPARQL Federation Explorer')));
-  assert.ok(!text.includes(normalized('Custom-Styled QR Code Generator')));
-  assert.ok(!links.some((link) => link.includes('qr-code-generator')));
+  assert.ok(!text.includes(normalized("Eli's Utilities")));
+  assert.ok(!links.some((link) => link.includes('elis-utilities')));
   assert.ok(links.includes('https://github.com/ecrum19/vcf-core-vocabulary'));
   for (const entry of content.focusedSoftware) assert.ok(text.includes(normalized(`(${entry.links.repository.replace('https://', '')})`)), entry.title);
   for (const description of Object.values(content.awardDescriptions)) assert.ok(text.includes(normalized(description)), description);
