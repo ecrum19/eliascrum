@@ -267,7 +267,7 @@ export default defineComponent({
   display: flex;
   align-items: center;
   position: relative;
-  min-height: 52px;
+  min-height: var(--header-height);
   /* Inset the tabs to roughly where page content starts, instead of the window edge. */
   padding-inline: clamp(12px, calc(1.5vw + 10px), 40px);
 }
@@ -441,12 +441,6 @@ export default defineComponent({
   #myNavbar .desktop-nav-links,
   #myNavbar .desktop-right-controls {
     display: none;
-  }
-}
-
-@media (max-width: 768px) {
-  #myNavbar {
-    min-height: 50px;
   }
 }
 </style>

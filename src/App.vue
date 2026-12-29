@@ -285,8 +285,11 @@ export default defineComponent({
 }
 
 .app-main {
+  --page-top: 94px;
   flex: 1 0 auto;
-  padding: 94px 0 0;
+  padding: var(--page-top) 0 0;
+  /* Full-width bars inside pages are 100vw wide, which includes the scrollbar. */
+  overflow-x: clip;
 }
 
 .page-fade-enter-active,
@@ -327,7 +330,7 @@ export default defineComponent({
 
 @media (max-width: 768px) {
   .app-main {
-    padding-top: 78px;
+    --page-top: 78px;
   }
 }
 </style>

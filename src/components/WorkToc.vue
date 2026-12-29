@@ -5,17 +5,20 @@
     :style="{ '--toc-top-offset': `${topOffset}px` }"
   >
     <button
+      ref="toggleElement"
       type="button"
       class="work-toc-toggle"
       @click="toggleCollapsed"
       :aria-expanded="!collapsed"
-      :aria-label="collapsed ? `Open ${title}` : `Hide ${title}`"
+      :aria-label="`${collapsed ? 'Open' : 'Hide'} ${title}${activeLabel ? `, current section: ${activeLabel}` : ''}`"
     >
       <span class="work-toc-toggle-main">
         <i class="fa fa-list-ul" aria-hidden="true"></i>
         <span class="work-toc-toggle-label">{{ title }}</span>
+        <span class="work-toc-toggle-current">{{ activeLabel || title }}</span>
       </span>
       <span class="work-toc-toggle-state">{{ collapsed ? "Open" : "Hide" }}</span>
+      <i class="fa fa-chevron-down work-toc-toggle-chevron" aria-hidden="true"></i>
     </button>
 
     <nav
@@ -117,6 +120,9 @@ export default defineComponent({
         return normalizedEntry;
       });
     },
+    activeLabel(): string {
+      return this.normalizedEntries.find((entry) => entry.id === this.activeId)?.label ?? "";
+    },
     activeTrailIds(): string[] {
       const activeEntry = this.normalizedEntries.find((entry) => entry.id === this.activeId);
       if (!activeEntry) {
@@ -148,8 +154,10 @@ export default defineComponent({
       immediate: true,
     },
   },
+  created() {
+    this.collapsed = this.isCompact();
+  },
   mounted() {
-    this.collapsed = window.matchMedia(`(max-width: ${this.mobileBreakpoint}px)`).matches;
     this.$nextTick(() => {
       if (!this.syncFromHash({ scroll: false })) {
         this.syncActiveEntry();
@@ -158,17 +166,43 @@ export default defineComponent({
     window.addEventListener("scroll", this.handleWindowScroll, { passive: true });
     window.addEventListener("resize", this.handleResize);
     window.addEventListener("hashchange", this.handleHashChange);
+    document.addEventListener("pointerdown", this.handleOutsidePress);
+    document.addEventListener("keydown", this.handleEscape);
   },
   beforeUnmount() {
     window.removeEventListener("scroll", this.handleWindowScroll);
     window.removeEventListener("resize", this.handleResize);
     window.removeEventListener("hashchange", this.handleHashChange);
+    document.removeEventListener("pointerdown", this.handleOutsidePress);
+    document.removeEventListener("keydown", this.handleEscape);
     if (this.syncFrame !== null) {
       window.cancelAnimationFrame(this.syncFrame);
       this.syncFrame = null;
     }
   },
   methods: {
+    /** Below the breakpoint the contents is a bar under the site header that opens as a dropdown. */
+    isCompact(): boolean {
+      return window.matchMedia(`(max-width: ${this.mobileBreakpoint}px)`).matches;
+    },
+    /** Space covered at the top of the window: a heading scrolled to must end up below it. */
+    coveredTop(): number {
+      const shell = this.$el as HTMLElement;
+      return this.isCompact()
+        ? parseFloat(getComputedStyle(shell).top) + shell.offsetHeight + 12
+        : this.topOffset;
+    },
+    handleOutsidePress(event: PointerEvent) {
+      if (!this.collapsed && this.isCompact() && !this.$el.contains(event.target as Node)) {
+        this.collapsed = true;
+      }
+    },
+    handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape" && !this.collapsed && this.isCompact()) {
+        this.collapsed = true;
+        (this.$refs.toggleElement as HTMLElement).focus();
+      }
+    },
     entryHref(entryId: string): string {
       return `#${encodeURIComponent(entryId)}`;
     },
@@ -192,7 +226,7 @@ export default defineComponent({
       });
     },
     handleResize() {
-      if (window.matchMedia(`(max-width: ${this.mobileBreakpoint}px)`).matches) {
+      if (this.isCompact()) {
         this.collapsed = true;
       }
       this.scheduleSyncActiveEntry();
@@ -287,11 +321,11 @@ export default defineComponent({
         window.history.replaceState(null, "", this.entryHref(entryId));
       }
 
-      const targetTop = target.getBoundingClientRect().top + window.scrollY - this.topOffset;
+      const targetTop = target.getBoundingClientRect().top + window.scrollY - this.coveredTop();
       window.scrollTo({ top: Math.max(0, targetTop), behavior: options.behavior });
       this.activeId = entryId;
 
-      if (window.matchMedia(`(max-width: ${this.mobileBreakpoint}px)`).matches) {
+      if (this.isCompact()) {
         this.collapsed = true;
       }
 
@@ -306,7 +340,7 @@ export default defineComponent({
       const scrollTop = window.scrollY;
       const viewportAnchor =
         scrollTop +
-        this.topOffset +
+        this.coveredTop() +
         Math.min(140, Math.max(32, window.innerHeight * 0.14));
 
       let currentEntryId: string | null = null;
@@ -421,6 +455,12 @@ export default defineComponent({
   letter-spacing: 0.08em;
   text-transform: uppercase;
   opacity: 0.7;
+}
+
+/* Only the bar on smaller screens names the current section. */
+.work-toc-toggle-current,
+.work-toc-toggle-chevron {
+  display: none;
 }
 
 .work-toc-toggle:hover {
@@ -547,32 +587,126 @@ export default defineComponent({
   opacity: 0.86;
 }
 
+/* A bar attached to the site header, so the page scrolls under one clean edge. */
 @media (max-width: 1080px) {
   .work-toc-shell,
   .work-toc-shell-collapsed {
+    order: -1;
+    top: var(--header-height);
+    /* Starts directly under the header; the sticky top above keeps it there. */
+    margin-top: calc(var(--header-height) - var(--page-top) - 16px);
     width: 100%;
-    top: 82px;
-    padding: 10px;
-    border-radius: var(--radius-lg);
+    padding: 0;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    z-index: 20;
+    transition: none;
   }
 
+  /* The bar's background spans the window; .app-main clips what a scrollbar would make overflow. */
+  .work-toc-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 50%;
+    width: 100vw;
+    transform: translateX(-50%);
+    background: var(--header-bg);
+    backdrop-filter: blur(6px);
+    border-block: 1px solid var(--surface-outline);
+    z-index: -1;
+  }
+
+  .work-toc-toggle,
   .work-toc-shell-collapsed .work-toc-toggle {
     justify-content: space-between;
-    align-items: baseline;
-    padding: 8px 12px;
-    min-height: auto;
-    border-radius: var(--radius-md);
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-height: 42px;
+    padding: 0 6px;
+    border: 0;
+    border-radius: 0;
   }
 
-  .work-toc-shell-collapsed .work-toc-toggle-state,
-  .work-toc-shell-collapsed .work-toc-toggle-label {
-    display: inline;
+  .work-toc-toggle:hover {
+    background: transparent;
   }
 
+  .work-toc-toggle:focus-visible {
+    outline: 2px solid var(--link-color);
+    outline-offset: -4px;
+  }
+
+  .work-toc-toggle-main,
   .work-toc-shell-collapsed .work-toc-toggle-main {
     justify-content: flex-start;
     width: auto;
-    gap: 8px;
+    gap: 10px;
+  }
+
+  .work-toc-toggle-main .fa,
+  .work-toc-shell-collapsed .work-toc-toggle-main .fa {
+    font-size: var(--font-size-meta);
+  }
+
+  .work-toc-toggle-label,
+  .work-toc-toggle-state {
+    display: none;
+  }
+
+  .work-toc-toggle-current {
+    display: block;
+    overflow: hidden;
+    font-size: var(--font-size-body-sm);
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .work-toc-toggle-chevron {
+    display: block;
+    font-size: var(--font-size-caption);
+    opacity: 0.7;
+    transition: transform 0.2s ease;
+  }
+
+  .work-toc-toggle[aria-expanded="true"] .work-toc-toggle-chevron {
+    transform: rotate(180deg);
+  }
+
+  .work-toc-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    max-height: min(60vh, 460px);
+    padding: 8px;
+    border: 1px solid var(--surface-outline);
+    border-top: 0;
+    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+    /* Solid, because the page text continues underneath. */
+    background:
+      linear-gradient(var(--surface-elevated), var(--surface-elevated)),
+      var(--page-background);
+    box-shadow: var(--shadow-float);
+    transition: opacity 0.16s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .work-toc-nav-hidden {
+    visibility: hidden;
+  }
+
+  .work-toc-link {
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 1080px) and (prefers-reduced-motion: reduce) {
+  .work-toc-nav,
+  .work-toc-toggle-chevron {
+    transition: none;
   }
 }
 </style>

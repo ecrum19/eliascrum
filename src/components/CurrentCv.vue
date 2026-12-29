@@ -944,6 +944,8 @@ export default defineComponent({
   margin-bottom: 8px;
   line-height: 1.6;
   font-size: var(--font-size-body);
+  /* Long links would otherwise make every card wider than a phone. */
+  overflow-wrap: anywhere;
 }
 
 .cv-details li:last-child {
