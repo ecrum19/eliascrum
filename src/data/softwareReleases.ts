@@ -8,7 +8,7 @@ export interface SoftwareReleaseInfo {
   publishedAt: string | null;
 }
 
-export const softwareReleaseLastUpdatedIso: string | null = "2026-10-08T12:47:06.882Z";
+export const softwareReleaseLastUpdatedIso: string | null = "2026-12-29T17:19:38.135Z";
 
 export const softwareReleasesBySoftwareId: Record<string, SoftwareReleaseInfo | null> = {
   "genome-sharing-paper-webpage": {
@@ -24,16 +24,16 @@ export const softwareReleasesBySoftwareId: Record<string, SoftwareReleaseInfo | 
     publishedAt: "2026-02-11T10:17:57.000Z",
   },
   "ontology-companion-generator": {
-    tagName: "v1.4.0",
-    name: "v1.4.0",
-    url: "https://github.com/ecrum19/ocg/releases/tag/v1.4.0",
-    publishedAt: "2026-09-01T08:49:06.000Z",
+    tagName: "v1.6.0",
+    name: "v1.6.0",
+    url: "https://github.com/ecrum19/ontology_companion_generator/releases/tag/v1.6.0",
+    publishedAt: "2026-10-05T16:52:42.000Z",
   },
   "qr-code-generator": {
-    tagName: null,
-    name: "Latest update (main)",
-    url: "https://github.com/ecrum19/qr-code-generator",
-    publishedAt: "2026-08-04T08:33:54.000Z",
+    tagName: "v0.1.0",
+    name: "v0.1.0",
+    url: "https://github.com/ecrum19/elis-utilities/releases/tag/v0.1.0",
+    publishedAt: "2026-12-29T17:17:09.000Z",
   },
   "solid-cockpit": {
     tagName: "v1.4.0",
@@ -48,16 +48,16 @@ export const softwareReleasesBySoftwareId: Record<string, SoftwareReleaseInfo | 
     publishedAt: "2026-02-03T09:02:44.000Z",
   },
   "vcf-core-vocabulary": {
-    tagName: "v2.0.0",
-    name: "v2.0.0",
-    url: "https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.0.0",
-    publishedAt: "2026-09-07T14:40:56.000Z",
+    tagName: "v2.1.3",
+    name: "v2.1.3",
+    url: "https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.1.3",
+    publishedAt: "2026-09-22T13:57:11.000Z",
   },
   "vcf-rdfizer": {
-    tagName: "v2.1.0",
-    name: "v2.1.0",
-    url: "https://github.com/ecrum19/VCF-RDFizer/releases/tag/v2.1.0",
-    publishedAt: "2026-08-24T13:12:48.000Z",
+    tagName: "v3.3.4",
+    name: "v3.3.4",
+    url: "https://github.com/ecrum19/VCF-RDFizer/releases/tag/v3.3.4",
+    publishedAt: "2026-11-30T12:47:01.000Z",
   },
   "vord": {
     tagName: "v0.1",

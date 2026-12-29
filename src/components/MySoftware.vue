@@ -63,11 +63,12 @@
         :key="section.id"
       >
         <header class="work-section-header">
-          <content-heading>{{ section.title }}</content-heading>
-          <p>{{ section.description }}</p>
+          <div>
+            <content-heading>{{ section.title }}</content-heading>
+            <p>{{ section.description }}</p>
+          </div>
           <action-link
             v-if="section.id === 'utilities'"
-            class="utilities-link"
             to="/software/utilities"
             intent="detail"
             >Use the utilities</action-link
@@ -230,6 +231,11 @@ watch(
 
 .work-section-header {
   margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
 }
 
 .work-section-header p {
@@ -237,10 +243,6 @@ watch(
   color: var(--text-muted);
   opacity: 1;
   font-size: var(--font-size-body);
-}
-
-.utilities-link {
-  margin-top: 12px;
 }
 
 .software-list {

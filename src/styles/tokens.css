@@ -6,6 +6,8 @@
   --font-family-heading: "KoHo", sans-serif;
   --font-family-display: "Cinzel", serif;
   --font-family-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* The bar in TheHeader.vue; the contents bar on smaller screens attaches to it. */
+  --header-height: 52px;
   --font-size-root: 17px;
   --text-scale-body: 1;
   --text-scale-small: 1;

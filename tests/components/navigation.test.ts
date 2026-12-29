@@ -168,4 +168,39 @@ describe("table of contents", () => {
     await wrapper.setProps({ entries: [] });
     expect(wrapper.findAll("a")).toHaveLength(0);
   });
+  it("is a closed dropdown on small screens, naming the current section", async () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query.includes("max-width") }));
+    document.body.innerHTML = '<section id="overview"></section><section id="details"></section>';
+    const wrapper = mount(WorkToc, {
+      props: {
+        entries: [
+          { id: "overview", label: "Overview" },
+          { id: "details", label: "Details" },
+        ],
+      },
+      attachTo: document.body,
+    });
+    await flushPromises();
+    const toggle = wrapper.get("button");
+    const isOpen = () => toggle.attributes("aria-expanded") === "true";
+    expect(isOpen()).toBe(false);
+    expect(toggle.attributes("aria-label")).toBe("Open Contents, current section: Overview");
+
+    await toggle.trigger("click");
+    expect(isOpen()).toBe(true);
+    await wrapper.get("nav").trigger("pointerdown");
+    expect(isOpen()).toBe(true);
+    document.body.dispatchEvent(new Event("pointerdown", { bubbles: true }));
+    await flushPromises();
+    expect(isOpen()).toBe(false);
+
+    await toggle.trigger("click");
+    await toggle.trigger("keydown", { key: "Escape" });
+    expect(isOpen()).toBe(false);
+
+    await toggle.trigger("click");
+    await wrapper.findAll("a")[1].trigger("click");
+    expect(isOpen()).toBe(false);
+    expect(wrapper.get(".work-toc-toggle-current").text()).toBe("Details");
+  });
 });

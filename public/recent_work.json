@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-29T16:09:07.363Z",
+  "generatedAt": "2026-12-29T17:19:38.502Z",
   "baseIri": "https://eliascrum.info/",
   "datasetUrl": "https://eliascrum.info/recent_work.json",
   "sparqlGraphUrl": "https://eliascrum.info/recent_work.ttl",
@@ -225,27 +225,27 @@
     {
       "id": "Software:qr-code-generator",
       "type": "Software",
-      "title": "Custom-Styled QR Code Generator",
+      "title": "Eli's Utilities",
       "tags": [
         "Utility Tool",
-        "Research Communication",
+        "Everyday File and Text Tools",
         "Utilities",
         "Research Communication",
         "Web Application"
       ],
       "slug": "qr-code-generator",
       "dateIso": "2026-01-01",
-      "summary": "Lightweight generator for producing QR codes that can be reused in posters, slides, and project materials.",
+      "summary": "Free browser tools: a custom QR code generator, a PDF and image shrinker, and a word and character counter.",
       "url": "https://eliascrum.info/software/qr-code-generator",
       "sourceUrl": "https://github.com/ecrum19/elis-utilities",
       "itemUrl": "https://eliascrum.info/software/qr-code-generator",
       "latestRelease": {
-        "tagName": null,
-        "name": "Latest update (main)",
-        "url": "https://github.com/ecrum19/qr-code-generator",
-        "publishedAt": "2026-08-04T08:33:54.000Z"
+        "tagName": "v0.1.0",
+        "name": "v0.1.0",
+        "url": "https://github.com/ecrum19/elis-utilities/releases/tag/v0.1.0",
+        "publishedAt": "2026-12-29T17:17:09.000Z"
       },
-      "latestReleaseDateIso": "2026-08-04"
+      "latestReleaseDateIso": "2026-12-29"
     },
     {
       "id": "Publication:genome-sharing-review-2026",
@@ -974,12 +974,12 @@
       "sourceUrl": "https://github.com/ecrum19/ocg",
       "itemUrl": "https://eliascrum.info/software/ontology-companion-generator",
       "latestRelease": {
-        "tagName": "v1.4.0",
-        "name": "v1.4.0",
-        "url": "https://github.com/ecrum19/ocg/releases/tag/v1.4.0",
-        "publishedAt": "2026-09-01T08:49:06.000Z"
+        "tagName": "v1.6.0",
+        "name": "v1.6.0",
+        "url": "https://github.com/ecrum19/ontology_companion_generator/releases/tag/v1.6.0",
+        "publishedAt": "2026-10-05T16:52:42.000Z"
       },
-      "latestReleaseDateIso": "2026-09-01"
+      "latestReleaseDateIso": "2026-10-05"
     },
     {
       "id": "Software:vcf-core-vocabulary",
@@ -1001,12 +1001,12 @@
       "sourceUrl": "https://github.com/ecrum19/vcf-core-vocabulary",
       "itemUrl": "https://eliascrum.info/software/vcf-core-vocabulary",
       "latestRelease": {
-        "tagName": "v2.0.0",
-        "name": "v2.0.0",
-        "url": "https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.0.0",
-        "publishedAt": "2026-09-07T14:40:56.000Z"
+        "tagName": "v2.1.3",
+        "name": "v2.1.3",
+        "url": "https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.1.3",
+        "publishedAt": "2026-09-22T13:57:11.000Z"
       },
-      "latestReleaseDateIso": "2026-09-07"
+      "latestReleaseDateIso": "2026-09-22"
     },
     {
       "id": "Software:vcf-rdfizer",
@@ -1027,12 +1027,12 @@
       "sourceUrl": "https://github.com/ecrum19/VCF-RDFizer",
       "itemUrl": "https://eliascrum.info/software/vcf-rdfizer",
       "latestRelease": {
-        "tagName": "v2.1.0",
-        "name": "v2.1.0",
-        "url": "https://github.com/ecrum19/VCF-RDFizer/releases/tag/v2.1.0",
-        "publishedAt": "2026-08-24T13:12:48.000Z"
+        "tagName": "v3.3.4",
+        "name": "v3.3.4",
+        "url": "https://github.com/ecrum19/VCF-RDFizer/releases/tag/v3.3.4",
+        "publishedAt": "2026-11-30T12:47:01.000Z"
       },
-      "latestReleaseDateIso": "2026-08-24"
+      "latestReleaseDateIso": "2026-11-30"
     },
     {
       "id": "Software:vord",

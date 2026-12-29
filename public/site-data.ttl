@@ -761,7 +761,7 @@
 <https://eliascrum.info/id/cv-section/volunteer-experience> rdf:type ec:CvSection .
 <https://eliascrum.info/id/cv-section/volunteer-experience> schema:name "Volunteer Experience" .
 <https://eliascrum.info/id/dataset/website> dcterms:description "RDF/Turtle projection of the TypeScript data modules under src/data." .
-<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-29T16:10:00.911Z"^^xsd:dateTime .
+<https://eliascrum.info/id/dataset/website> dcterms:modified "2026-12-29T17:19:38.874Z"^^xsd:dateTime .
 <https://eliascrum.info/id/dataset/website> ec:hasCvProfile <https://eliascrum.info/id/cv-profile/elias-crum> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/google-scholar> .
 <https://eliascrum.info/id/dataset/website> ec:hasExternalProfile <https://eliascrum.info/id/profile/orcid> .
@@ -2267,7 +2267,7 @@
 <https://eliascrum.info/id/software-detail/ontology-companion-generator/package-registry> rdfs:label "Package Registry" .
 <https://eliascrum.info/id/software-detail/ontology-companion-generator/package-registry> schema:url <https://www.npmjs.com/package/ontology-companion-generator> .
 <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/migration> dcterms:isPartOf <https://eliascrum.info/id/software/vcf-core-vocabulary> .
-<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/migration> ec:order "3"^^xsd:integer .
+<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/migration> ec:order "2"^^xsd:integer .
 <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/migration> rdf:type ec:SoftwareDetail .
 <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/migration> rdf:value "Renamed from VCF-RDFizer Vocabulary; legacy terms are deprecated and mapped to successors." .
 <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/migration> rdfs:label "Migration" .
@@ -2278,12 +2278,6 @@
 <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/namespace> rdf:value "https://w3id.org/vcf-core/vocab#" .
 <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/namespace> rdfs:label "Namespace" .
 <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/namespace> schema:url <https://w3id.org/vcf-core/vocab#> .
-<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/version> dcterms:isPartOf <https://eliascrum.info/id/software/vcf-core-vocabulary> .
-<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/version> ec:order "2"^^xsd:integer .
-<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/version> rdf:type ec:SoftwareDetail .
-<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/version> rdf:value "v2.0.0" .
-<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/version> rdfs:label "Version" .
-<https://eliascrum.info/id/software-detail/vcf-core-vocabulary/version> schema:url <https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.0.0> .
 <https://eliascrum.info/id/software-release/genome-sharing-paper-webpage> dcterms:isPartOf <https://eliascrum.info/id/software/genome-sharing-paper-webpage> .
 <https://eliascrum.info/id/software-release/genome-sharing-paper-webpage> ec:releaseKind "repository-update" .
 <https://eliascrum.info/id/software-release/genome-sharing-paper-webpage> ec:releasePublishedAt "2026-03-19T11:59:08.000Z"^^xsd:dateTime .
@@ -2298,17 +2292,18 @@
 <https://eliascrum.info/id/software-release/ldp-permissions-notifications-specification> schema:url <https://github.com/ecrum19/ldp-permissions-notifications-specification> .
 <https://eliascrum.info/id/software-release/ontology-companion-generator> dcterms:isPartOf <https://eliascrum.info/id/software/ontology-companion-generator> .
 <https://eliascrum.info/id/software-release/ontology-companion-generator> ec:releaseKind "release" .
-<https://eliascrum.info/id/software-release/ontology-companion-generator> ec:releasePublishedAt "2026-09-01T08:49:06.000Z"^^xsd:dateTime .
-<https://eliascrum.info/id/software-release/ontology-companion-generator> ec:releaseTag "v1.4.0" .
+<https://eliascrum.info/id/software-release/ontology-companion-generator> ec:releasePublishedAt "2026-10-05T16:52:42.000Z"^^xsd:dateTime .
+<https://eliascrum.info/id/software-release/ontology-companion-generator> ec:releaseTag "v1.6.0" .
 <https://eliascrum.info/id/software-release/ontology-companion-generator> rdf:type ec:SoftwareRelease .
-<https://eliascrum.info/id/software-release/ontology-companion-generator> schema:name "v1.4.0" .
-<https://eliascrum.info/id/software-release/ontology-companion-generator> schema:url <https://github.com/ecrum19/ocg/releases/tag/v1.4.0> .
+<https://eliascrum.info/id/software-release/ontology-companion-generator> schema:name "v1.6.0" .
+<https://eliascrum.info/id/software-release/ontology-companion-generator> schema:url <https://github.com/ecrum19/ontology_companion_generator/releases/tag/v1.6.0> .
 <https://eliascrum.info/id/software-release/qr-code-generator> dcterms:isPartOf <https://eliascrum.info/id/software/qr-code-generator> .
-<https://eliascrum.info/id/software-release/qr-code-generator> ec:releaseKind "repository-update" .
-<https://eliascrum.info/id/software-release/qr-code-generator> ec:releasePublishedAt "2026-08-04T08:33:54.000Z"^^xsd:dateTime .
+<https://eliascrum.info/id/software-release/qr-code-generator> ec:releaseKind "release" .
+<https://eliascrum.info/id/software-release/qr-code-generator> ec:releasePublishedAt "2026-12-29T17:17:09.000Z"^^xsd:dateTime .
+<https://eliascrum.info/id/software-release/qr-code-generator> ec:releaseTag "v0.1.0" .
 <https://eliascrum.info/id/software-release/qr-code-generator> rdf:type ec:SoftwareRelease .
-<https://eliascrum.info/id/software-release/qr-code-generator> schema:name "Latest update (main)" .
-<https://eliascrum.info/id/software-release/qr-code-generator> schema:url <https://github.com/ecrum19/qr-code-generator> .
+<https://eliascrum.info/id/software-release/qr-code-generator> schema:name "v0.1.0" .
+<https://eliascrum.info/id/software-release/qr-code-generator> schema:url <https://github.com/ecrum19/elis-utilities/releases/tag/v0.1.0> .
 <https://eliascrum.info/id/software-release/solid-cockpit> dcterms:isPartOf <https://eliascrum.info/id/software/solid-cockpit> .
 <https://eliascrum.info/id/software-release/solid-cockpit> ec:releaseKind "release" .
 <https://eliascrum.info/id/software-release/solid-cockpit> ec:releasePublishedAt "2026-08-25T12:43:18.000Z"^^xsd:dateTime .
@@ -2324,18 +2319,18 @@
 <https://eliascrum.info/id/software-release/sparql-view-materialization-containers> schema:url <https://github.com/ecrum19/sparql-view-materialization-containers> .
 <https://eliascrum.info/id/software-release/vcf-core-vocabulary> dcterms:isPartOf <https://eliascrum.info/id/software/vcf-core-vocabulary> .
 <https://eliascrum.info/id/software-release/vcf-core-vocabulary> ec:releaseKind "release" .
-<https://eliascrum.info/id/software-release/vcf-core-vocabulary> ec:releasePublishedAt "2026-09-07T14:40:56.000Z"^^xsd:dateTime .
-<https://eliascrum.info/id/software-release/vcf-core-vocabulary> ec:releaseTag "v2.0.0" .
+<https://eliascrum.info/id/software-release/vcf-core-vocabulary> ec:releasePublishedAt "2026-09-22T13:57:11.000Z"^^xsd:dateTime .
+<https://eliascrum.info/id/software-release/vcf-core-vocabulary> ec:releaseTag "v2.1.3" .
 <https://eliascrum.info/id/software-release/vcf-core-vocabulary> rdf:type ec:SoftwareRelease .
-<https://eliascrum.info/id/software-release/vcf-core-vocabulary> schema:name "v2.0.0" .
-<https://eliascrum.info/id/software-release/vcf-core-vocabulary> schema:url <https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.0.0> .
+<https://eliascrum.info/id/software-release/vcf-core-vocabulary> schema:name "v2.1.3" .
+<https://eliascrum.info/id/software-release/vcf-core-vocabulary> schema:url <https://github.com/ecrum19/vcf-core-vocabulary/releases/tag/v2.1.3> .
 <https://eliascrum.info/id/software-release/vcf-rdfizer> dcterms:isPartOf <https://eliascrum.info/id/software/vcf-rdfizer> .
 <https://eliascrum.info/id/software-release/vcf-rdfizer> ec:releaseKind "release" .
-<https://eliascrum.info/id/software-release/vcf-rdfizer> ec:releasePublishedAt "2026-08-24T13:12:48.000Z"^^xsd:dateTime .
-<https://eliascrum.info/id/software-release/vcf-rdfizer> ec:releaseTag "v2.1.0" .
+<https://eliascrum.info/id/software-release/vcf-rdfizer> ec:releasePublishedAt "2026-11-30T12:47:01.000Z"^^xsd:dateTime .
+<https://eliascrum.info/id/software-release/vcf-rdfizer> ec:releaseTag "v3.3.4" .
 <https://eliascrum.info/id/software-release/vcf-rdfizer> rdf:type ec:SoftwareRelease .
-<https://eliascrum.info/id/software-release/vcf-rdfizer> schema:name "v2.1.0" .
-<https://eliascrum.info/id/software-release/vcf-rdfizer> schema:url <https://github.com/ecrum19/VCF-RDFizer/releases/tag/v2.1.0> .
+<https://eliascrum.info/id/software-release/vcf-rdfizer> schema:name "v3.3.4" .
+<https://eliascrum.info/id/software-release/vcf-rdfizer> schema:url <https://github.com/ecrum19/VCF-RDFizer/releases/tag/v3.3.4> .
 <https://eliascrum.info/id/software-release/vord> dcterms:isPartOf <https://eliascrum.info/id/software/vord> .
 <https://eliascrum.info/id/software-release/vord> ec:releaseKind "release" .
 <https://eliascrum.info/id/software-release/vord> ec:releasePublishedAt "2026-05-29T07:48:05.000Z"^^xsd:dateTime .
@@ -2452,21 +2447,21 @@
 <https://eliascrum.info/id/software/ontology-companion-generator> schema:url <https://www.npmjs.com/package/ontology-companion-generator> .
 <https://eliascrum.info/id/software/qr-code-generator> dcterms:identifier "qr-code-generator" .
 <https://eliascrum.info/id/software/qr-code-generator> dcterms:isPartOf <https://eliascrum.info/id/software-section/utilities> .
-<https://eliascrum.info/id/software/qr-code-generator> ec:description "A utility project for quickly creating QR codes for links and references in research-facing assets such as conference posters, presentation slides, and supporting documentation." .
+<https://eliascrum.info/id/software/qr-code-generator> ec:description "A small collection of browser tools without ads or accounts. The QR code generator makes codes with custom colors, shapes, logos, and labels for posters and slides. The file shrinker reduces the size of scanned PDFs and images. The word counter counts words and characters, with and without spaces. Files and text are processed in the browser and never uploaded." .
 <https://eliascrum.info/id/software/qr-code-generator> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/research-communication-793af281> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/utilities-bf93351e> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/web-application-cd89eee7> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:latestRelease <https://eliascrum.info/id/software-release/qr-code-generator> .
-<https://eliascrum.info/id/software/qr-code-generator> ec:purpose "Research Communication" .
+<https://eliascrum.info/id/software/qr-code-generator> ec:purpose "Everyday File and Text Tools" .
 <https://eliascrum.info/id/software/qr-code-generator> ec:repositoryUrl <https://github.com/ecrum19/elis-utilities> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:softwareType "Utility Tool" .
-<https://eliascrum.info/id/software/qr-code-generator> ec:summary "Lightweight generator for producing QR codes that can be reused in posters, slides, and project materials." .
-<https://eliascrum.info/id/software/qr-code-generator> ec:webUrl <https://ecrum19.github.io/elis-utilities/#qr> .
+<https://eliascrum.info/id/software/qr-code-generator> ec:summary "Free browser tools: a custom QR code generator, a PDF and image shrinker, and a word and character counter." .
+<https://eliascrum.info/id/software/qr-code-generator> ec:webUrl <https://ecrum19.github.io/elis-utilities/> .
 <https://eliascrum.info/id/software/qr-code-generator> ec:year "2026" .
 <https://eliascrum.info/id/software/qr-code-generator> rdf:type ec:Software .
 <https://eliascrum.info/id/software/qr-code-generator> schema:codeRepository <https://github.com/ecrum19/elis-utilities> .
-<https://eliascrum.info/id/software/qr-code-generator> schema:name "Custom-Styled QR Code Generator" .
-<https://eliascrum.info/id/software/qr-code-generator> schema:url <https://ecrum19.github.io/elis-utilities/#qr> .
+<https://eliascrum.info/id/software/qr-code-generator> schema:name "Eli's Utilities" .
+<https://eliascrum.info/id/software/qr-code-generator> schema:url <https://ecrum19.github.io/elis-utilities/> .
 <https://eliascrum.info/id/software/solid-cockpit> dcterms:identifier "solid-cockpit" .
 <https://eliascrum.info/id/software/solid-cockpit> dcterms:isPartOf <https://eliascrum.info/id/software-section/platforms-applications> .
 <https://eliascrum.info/id/software/solid-cockpit> ec:description "Solid Cockpit is a browser-based interface for managing Solid Pod data, editing permissions, handling notifications, and executing SPARQL queries. It also supports materializing query results for reuse." .
@@ -2512,7 +2507,6 @@
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:description "VCF-Core Vocabulary is a converter-independent semantic model for VCF 4.5 files, headers, records, alleles, genotypes, indexed values, and VCF-specific structural-variant syntax. It includes SHACL shapes and provides expanded and condensed representations for genotype data at different cohort scales." .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:hasDetail <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/migration> .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:hasDetail <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/namespace> .
-<https://eliascrum.info/id/software/vcf-core-vocabulary> ec:hasDetail <https://eliascrum.info/id/software-detail/vcf-core-vocabulary/version> .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/documentation-83ae190c> .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/genomics-b19f4ebd> .
 <https://eliascrum.info/id/software/vcf-core-vocabulary> ec:hasTopicTag <https://eliascrum.info/id/tag/topic/ontology-engineering-91402f49> .
